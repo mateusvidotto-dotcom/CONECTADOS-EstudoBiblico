@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#182a3a" />
+  <meta name="description" content="Bible Study Master Omega — ambiente organizado para leitura, pesquisa e estudo bíblico com fontes identificadas." />
+  <title>Bible Study Master Omega — Estude com profundidade</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Bible Study Master Omega" />
+  <meta property="og:description" content="Leitura, pesquisa e aprendizagem bíblica em um só lugar." />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" data-view="home" aria-label="Bible Study Master Omega — início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4v32M8 15h24"/><path d="M9 8c4 3 7 4 11 4s7-1 11-4" opacity=".55"/></svg></span>
+        <span class="brand-copy"><strong>BIBLE STUDY</strong><small>MASTER OMEGA <b>∞</b></small></span>
+      </a>
+      <div class="sidebar-scroll">
+        <div class="nav-group-label">VISÃO GERAL</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Início</button>
+          <button class="nav-item" data-view="reader"><span class="nav-icon">▤</span>Leitor bíblico</button>
+          <button class="nav-item" data-view="study"><span class="nav-icon">⌕</span>Estudar passagem</button>
+          <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Pesquisa avançada</button>
+        </nav>
+        <div class="nav-group-label">BIBLIOTECA</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span>Personagens</button>
+          <button class="nav-item" data-view="timeline"><span class="nav-icon">◷</span>Cronologia</button>
+          <button class="nav-item" data-view="places"><span class="nav-icon">⌖</span>Lugares bíblicos</button>
+          <button class="nav-item" data-view="dictionary"><span class="nav-icon">Aa</span>Dicionário</button>
+          <button class="nav-item" data-view="theology"><span class="nav-icon">✧</span>Teologia</button>
+        </nav>
+        <div class="nav-group-label">APRENDIZAGEM</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▣</span>Cursos</button>
+          <button class="nav-item" data-view="plan"><span class="nav-icon">☷</span>Plano de leitura</button>
+          <button class="nav-item" data-view="quiz"><span class="nav-icon">✓</span>Questionários</button>
+        </nav>
+        <div class="nav-group-label">MEU ESPAÇO</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="notes"><span class="nav-icon">✎</span>Caderno de estudo</button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span>Favoritos e marcações</button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Configurações</button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><span>Seus dados ficam neste dispositivo</span></div>
+        <div class="sidebar-version">VERSÃO 0.1.0 · MVP LOCAL</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb"><span>Biblioteca</span><span class="crumb-sep">/</span><strong id="currentSection">Início</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <form class="global-search" id="globalSearchForm" role="search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="globalSearchInput" placeholder="Buscar passagem, tema ou personagem..." aria-label="Buscar na plataforma" />
+            <kbd>Enter</kbd>
+          </form>
+          <button class="icon-button" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+          <button class="profile-button" data-view="settings" aria-label="Abrir configurações"><span>ES</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap" id="content" tabindex="-1">
+        <section class="view active" id="view-home" aria-labelledby="homeTitle">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> UM ESPAÇO PARA APRENDER E INVESTIGAR</div><h1 id="homeTitle">A Palavra merece<br><em>ser estudada.</em></h1><p class="lead">Leia com atenção. Investigue o contexto. Construa entendimento com fontes e referências.</p></div>
+            <div class="welcome-seal" aria-hidden="true"><div class="seal-cross">✝</div><span>VERDADE · CONTEXTO · SABEDORIA</span></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-text"><span class="pill pill-gold">CONTINUE DE ONDE PAROU</span><h2>Uma jornada começa<br>com uma passagem.</h2><p>Explore o Salmo 23 e conheça o fluxo de leitura e estudo contextual da plataforma.</p><button class="button button-light" data-view="reader">Abrir o leitor <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-book"><div class="book-spine"></div><div class="book-page"></div><div class="book-cross">✝</div></div><div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div><div class="art-caption">BIBLIOTECA DE ESTUDO<br><b>EST. MMXXVI</b></div></div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">SEU AMBIENTE DE ESTUDO</div><h2>Continue explorando</h2></div><span class="subtle-text">Ferramentas conectadas</span></div>
+          <div class="feature-grid">
+            <button class="feature-card" data-view="study"><span class="feature-icon icon-amber">⌕</span><span class="feature-title">Estudar passagem</span><span class="feature-desc">Contexto, estrutura, exegese e interpretação.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="characters"><span class="feature-icon icon-blue">♙</span><span class="feature-title">Personagens bíblicos</span><span class="feature-desc">Histórias, relações e referências bíblicas.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="timeline"><span class="feature-icon icon-green">◷</span><span class="feature-title">Linha do tempo</span><span class="feature-desc">Períodos e acontecimentos em perspectiva.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="courses"><span class="feature-icon icon-purple">▣</span><span class="feature-title">Cursos e trilhas</span><span class="feature-desc">Aprendizagem progressiva, do início ao avançado.</span><span class="feature-arrow">↗</span></button>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel reading-panel"><div class="panel-heading"><div><span class="eyebrow">PLANO EM ANDAMENTO</span><h3>Primeiros passos nos Salmos</h3></div><span class="panel-kicker">7 DIAS</span></div><div class="progress-meta"><span id="planProgressLabel">0 de 7 leituras concluídas</span><strong id="planProgressPercent">0%</strong></div><div class="progress-track"><span id="planProgressBar" style="width:0%"></span></div><div class="day-strip" id="homeDayStrip"></div><button class="text-button" data-view="plan">Ver plano completo <span>→</span></button></article>
+            <article class="panel verse-panel"><div class="panel-heading"><div><span class="eyebrow">PASSAGEM EM DESTAQUE</span><h3>Salmo 23:1</h3></div><span class="source-tag">ALMEIDA 1911</span></div><blockquote>“O Senhor é o meu pastor, nada me faltará.”</blockquote><div class="verse-footer"><span>Salmos · Poesia hebraica</span><button class="bookmark-mini" id="homeVerseSave" aria-label="Salvar Salmo 23:1">☆</button></div></article>
+          </div>
+          <div class="disclaimer-line"><span class="info-dot">i</span> Esta é uma versão inicial: a amostra bíblica disponível está identificada; o corpus completo, backend e assistente de IA ainda não foram integrados.</div>
+        </section>
+
+        <section class="view" id="view-reader" aria-labelledby="readerTitle">
+          <div class="page-heading"><div><div class="eyebrow">TEXTO E LEITURA</div><h1 id="readerTitle">Leitor bíblico</h1><p>Um espaço limpo para ler, marcar e guardar suas observações.</p></div><span class="status-chip"><span></span> Amostra licenciada</span></div>
+          <div class="reader-toolbar panel"><div class="reader-selectors"><label>Livro<select id="bookSelect" aria-label="Livro bíblico"></select></label><label>Capítulo<select id="chapterSelect" aria-label="Capítulo"></select></label><label>Tradução<select id="translationSelect"><option value="ALM1911">Almeida 1911</option></select></label></div><div class="reader-tools"><button class="small-tool" id="fontDown" title="Diminuir fonte" aria-label="Diminuir fonte">A−</button><button class="small-tool" id="fontUp" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button><button class="small-tool" id="readerFocus" title="Modo de leitura" aria-label="Modo de leitura">⛶</button></div></div>
+          <div class="reader-layout"><article class="panel scripture-panel"><div class="scripture-topline"><div><span class="eyebrow">ANTIGO TESTAMENTO · POESIA</span><h2 id="chapterHeading">Salmos 23</h2><p class="chapter-subtitle" id="chapterSubtitle">O Senhor é o meu pastor</p></div><div class="chapter-actions"><button class="outline-button" id="copyReference">Copiar referência</button><button class="outline-button" id="previousChapter" disabled>←</button><button class="outline-button" id="nextChapter" disabled>→</button></div></div><div id="scriptureText" class="scripture-text" aria-live="polite"></div><div class="text-source"><span>Texto: Almeida 1911 · domínio público conforme a fonte consultada.</span><a href="https://bibliaalmeida.com/salmos/23/" target="_blank" rel="noopener">Conferir fonte original ↗</a></div></article>
+            <aside class="panel reader-side"><span class="eyebrow">FERRAMENTAS DA PASSAGEM</span><h3 id="selectedVerseTitle">Selecione um versículo</h3><p id="selectedVerseText" class="selected-verse-text">Toque em um número de versículo para ver as ações e registrar uma nota.</p><div class="verse-action-list"><button id="saveVerse"><span>☆</span> Salvar nos favoritos</button><button id="highlightVerse"><span>✦</span> Destacar passagem</button><button id="noteVerse"><span>✎</span> Criar anotação</button><button id="studyVerse"><span>⌕</span> Estudar esta passagem</button></div><div class="reader-note"><b>LEITURA COM CONTEXTO</b><p>Observe quem fala, a quem se dirige, o gênero literário e a ideia principal antes de formular uma aplicação.</p></div></aside></div>
+          <div class="notice-card"><span class="info-dot">i</span><div><b>Disponibilidade do texto</b><p>O MVP inclui o capítulo Salmo 23 como amostra conferível. Para outros livros, o leitor informa a limitação e oferece acesso à fonte externa; não apresenta texto incompleto como se fosse a Bíblia inteira.</p></div></div>
+        </section>
+
+        <section class="view" id="view-study" aria-labelledby="studyTitle">
+          <div class="page-heading"><div><div class="eyebrow">ANÁLISE EM CAMADAS</div><h1 id="studyTitle">Estudar passagem</h1><p>Investigue o texto antes de chegar a conclusões.</p></div></div>
+          <div class="study-search panel"><div><span class="eyebrow">REFERÊNCIA BÍBLICA</span><h3>Qual passagem vamos investigar?</h3><p>O estudo inicial disponível é Salmo 23. Outras referências podem ser pesquisadas, mas não terão uma análise inventada.</p></div><form id="studyForm" class="reference-form"><input id="studyReference" value="Salmo 23" aria-label="Referência bíblica" /><button class="button button-primary">Carregar estudo <span>→</span></button></form></div>
+          <div id="studyContent" class="study-content">
+            <div class="study-intro panel"><div class="study-ref">SALMO 23 <span>·</span> ALMEIDA 1911</div><h2>O Senhor como pastor e anfitrião</h2><p>O salmo desenvolve imagens de cuidado, direção, proteção e comunhão. A leitura abaixo distingue observações do texto de propostas interpretativas e aplicações.</p><div class="study-tags"><span>POESIA HEBRAICA</span><span>6 VERSÍCULOS</span><span>ESTUDO DEMONSTRATIVO</span></div></div>
+            <div class="study-section-grid">
+              <article class="study-card"><span class="study-number">01 · TEXTO E CONTEXTO</span><h3>Movimento do salmo</h3><p>O poema começa com a imagem do Senhor como pastor (vv. 1–4) e passa à imagem de um anfitrião que acolhe e honra seu hóspede (vv. 5–6). O próprio texto sustenta essa mudança de imagens.</p><div class="evidence-label label-text">OBSERVAÇÃO DO TEXTO</div></article>
+              <article class="study-card"><span class="study-number">02 · CONTEXTO HISTÓRICO</span><h3>O mundo do pastoreio</h3><p>O pastoreio era uma atividade conhecida no antigo Oriente Próximo. A metáfora comunica cuidado, provisão e condução. Não é necessário supor que cada detalhe do poema descreva uma experiência biográfica específica do autor.</p><div class="evidence-label label-context">CONTEXTO GERAL</div></article>
+              <article class="study-card"><span class="study-number">03 · CONTEXTO LITERÁRIO</span><h3>Poesia e imagens</h3><p>O texto utiliza paralelismo, imagens concretas e linguagem figurada. “Pastor”, “veredas”, “vale”, “mesa”, “óleo” e “cálice” formam um campo de imagens de cuidado e segurança.</p><div class="evidence-label label-text">OBSERVAÇÃO LITERÁRIA</div></article>
+              <article class="study-card"><span class="study-number">04 · EXEGESE</span><h3>O Senhor é o sujeito central</h3><p>O salmista descreve a relação de confiança usando a primeira pessoa. O foco não está em uma fórmula para ausência de dificuldades, mas na presença e no cuidado divino mesmo em cenário ameaçador (v. 4).</p><div class="evidence-label label-interpretation">LEITURA CONTEXTUAL</div></article>
+              <article class="study-card"><span class="study-number">05 · INTERPRETAÇÃO TEOLÓGICA</span><h3>Confiança e presença</h3><p>Na leitura cristã, o salmo é frequentemente relacionado ao cuidado de Deus e, por conexão temática, à imagem de Jesus como o bom pastor em João 10. Essa conexão é temática e canônica; não deve apagar o sentido do poema em seu próprio contexto.</p><div class="evidence-label label-interpretation">CONEXÃO TEOLÓGICA</div></article>
+              <article class="study-card"><span class="study-number">06 · CONEXÕES BÍBLICAS</span><h3>Passagens para comparar</h3><ul class="reference-list"><li><button data-reference="João 10">João 10:1–18</button><span>Imagem do bom pastor nos Evangelhos</span></li><li><button data-reference="Ezequiel 34">Ezequiel 34:11–16</button><span>Deus como pastor de seu povo</span></li><li><button data-reference="Salmo 78">Salmo 78:52–53</button><span>Condução do povo como rebanho</span></li></ul></article>
+            </div>
+            <article class="study-card study-reflection"><span class="study-number">07 · APLICAÇÃO E REFLEXÃO</span><h3>Perguntas para aprofundar</h3><ol><li>Como a mudança de “pastor” para “anfitrião” amplia a imagem de cuidado?</li><li>O que o versículo 4 afirma sobre a presença de Deus em situações difíceis?</li><li>Quais aplicações respeitam a linguagem poética sem transformar o salmo em promessa de ausência de sofrimento?</li></ol><button class="text-button" data-view="notes">Registrar minhas respostas <span>→</span></button></article>
+            <div class="caution-card"><b>LEITURA COM CAUTELA</b><p>O salmo expressa confiança em Deus. Ele não afirma necessariamente que a vida do fiel será livre de perdas, doenças, conflitos ou sofrimento. A aplicação precisa respeitar o gênero poético e o argumento do texto.</p></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-search" aria-labelledby="searchTitle"><div class="page-heading"><div><div class="eyebrow">ENCONTRE E CONECTE</div><h1 id="searchTitle">Pesquisa avançada</h1><p>Pesquise entre os registros que já estão disponíveis nesta versão.</p></div></div><div class="search-panel panel"><form id="advancedSearchForm"><span class="search-big-icon">⌕</span><input id="advancedSearchInput" placeholder="Ex.: pastor, Salmo 23, Davi, confiança..." aria-label="Termo de pesquisa" /><button class="button button-primary">Pesquisar</button></form><div class="search-filters"><span>EXPLORAR POR:</span><button data-search="pastor">Pastor</button><button data-search="Davi">Davi</button><button data-search="confiança">Confiança</button><button data-search="João 10">João 10</button></div></div><div id="searchResults" class="results-list"><div class="empty-state"><span>⌕</span><h3>Uma boa pesquisa começa com uma pergunta</h3><p>Digite um termo para encontrar estudos, personagens, temas e referências cadastradas.</p></div></div></section>
+
+        <section class="view" id="view-characters" aria-labelledby="charactersTitle"><div class="page-heading"><div><div class="eyebrow">PESSOAS NA NARRATIVA BÍBLICA</div><h1 id="charactersTitle">Personagens bíblicos</h1><p>Conheça os personagens a partir das passagens que os mencionam.</p></div><span class="counter-chip">3 PERFIS INICIAIS</span></div><div class="character-grid" id="characterGrid"></div><div class="notice-card"><span class="info-dot">i</span><div><b>Critério editorial</b><p>Os perfis iniciais são introdutórios. Genealogias, datas e hipóteses de autoria serão adicionadas apenas quando houver base textual ou fonte identificada.</p></div></div></section>
+
+        <section class="view" id="view-timeline" aria-labelledby="timelineTitle"><div class="page-heading"><div><div class="eyebrow">SEQUÊNCIA E CONTEXTO</div><h1 id="timelineTitle">Cronologia bíblica</h1><p>Uma visão panorâmica, com datas estimadas e níveis de certeza.</p></div></div><div class="timeline-legend"><span><i class="certainty-dot certain"></i> Sequência narrativa</span><span><i class="certainty-dot debated"></i> Datação debatida</span><span><i class="certainty-dot broad"></i> Período amplo</span></div><div class="timeline" id="timelineList"></div></section>
+
+        <section class="view" id="view-places" aria-labelledby="placesTitle"><div class="page-heading"><div><div class="eyebrow">GEOGRAFIA DAS ESCRITURAS</div><h1 id="placesTitle">Lugares bíblicos</h1><p>Explore a geografia mencionada nos textos e seus contextos.</p></div></div><div class="places-grid" id="placesGrid"></div><div class="notice-card"><span class="info-dot">i</span><div><b>Mapas históricos</b><p>Esta versão apresenta fichas geográficas textuais. Mapas com fronteiras de períodos antigos exigem fontes cartográficas e indicação explícita das incertezas.</p></div></div></section>
+
+        <section class="view" id="view-dictionary" aria-labelledby="dictionaryTitle"><div class="page-heading"><div><div class="eyebrow">VOCABULÁRIO E CONCEITOS</div><h1 id="dictionaryTitle">Dicionário de estudo</h1><p>Termos explicados no contexto, sem atribuir significados místicos ou universais.</p></div></div><div class="dictionary-search panel"><span>⌕</span><input id="dictionarySearch" placeholder="Filtrar termos..." aria-label="Filtrar termos do dicionário" /></div><div class="dictionary-grid" id="dictionaryGrid"></div><div class="notice-card"><span class="info-dot">i</span><div><b>Idiomas originais</b><p>Transliterações, morfologia e definições lexicais só serão publicadas com referência a léxicos e edições acadêmicas. O conteúdo desta versão é um glossário temático inicial, não uma ferramenta de análise morfológica.</p></div></div></section>
+
+        <section class="view" id="view-theology" aria-labelledby="theologyTitle"><div class="page-heading"><div><div class="eyebrow">TEMAS E DOUTRINAS</div><h1 id="theologyTitle">Biblioteca teológica</h1><p>Conheça temas, fundamentos bíblicos e diferentes tradições de interpretação.</p></div></div><div class="theology-grid" id="theologyGrid"></div><div class="caution-card"><b>TRADIÇÕES IDENTIFICADAS</b><p>Esta plataforma não assume uma tradição denominacional como padrão universal. Quando um tema envolver divergências importantes, as perspectivas serão identificadas e apresentadas com suas respectivas bases.</p></div></section>
+
+        <section class="view" id="view-courses" aria-labelledby="coursesTitle"><div class="page-heading"><div><div class="eyebrow">APRENDIZAGEM PROGRESSIVA</div><h1 id="coursesTitle">Cursos bíblicos</h1><p>Avance por etapas, registrando as lições concluídas no seu próprio ritmo.</p></div></div><div class="course-levels" id="courseLevels"></div><div class="notice-card"><span class="info-dot">i</span><div><b>Sobre certificados</b><p>Este MVP não emite certificados. A emissão só deve existir quando houver avaliação real, critérios publicados e um sistema verificável de conclusão.</p></div></div></section>
+
+        <section class="view" id="view-plan" aria-labelledby="planTitle"><div class="page-heading"><div><div class="eyebrow">CONSTÂNCIA SEM PRESSÃO</div><h1 id="planTitle">Plano de leitura</h1><p>Sete leituras introdutórias para aprender a observar a linguagem dos Salmos.</p></div><span class="counter-chip">7 DIAS</span></div><div class="plan-layout"><article class="panel plan-main"><div class="panel-heading"><div><span class="eyebrow">TRILHA INICIAL</span><h3>Primeiros passos nos Salmos</h3></div><span class="plan-icon">☷</span></div><p class="plan-description">Um percurso curto para observar imagens, oração, sabedoria e confiança nos Salmos. Você pode avançar no seu ritmo.</p><div id="planDays" class="plan-days"></div></article><aside class="panel plan-aside"><span class="eyebrow">SEU PROGRESSO</span><div class="progress-ring" id="progressRing"><div><strong id="planRingNumber">0%</strong><small>concluído</small></div></div><p id="planAsideText">Cada leitura concluída atualiza seu progresso neste dispositivo.</p><button class="outline-button full-width" id="resetPlan">Reiniciar plano</button></aside></div></section>
+
+        <section class="view" id="view-quiz" aria-labelledby="quizTitle"><div class="page-heading"><div><div class="eyebrow">VERIFIQUE O QUE COMPREENDEU</div><h1 id="quizTitle">Questionário</h1><p>Questões introdutórias sobre o Salmo 23 e sua leitura contextual.</p></div><span class="counter-chip">NÍVEL INICIANTE</span></div><div class="quiz-wrap panel" id="quizWrap"><div class="quiz-top"><span class="eyebrow" id="quizCounter">QUESTÃO 1 DE 4</span><div class="quiz-progress"><span id="quizProgress"></span></div></div><div id="quizQuestion"></div><div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div><div class="quiz-footer"><button class="outline-button" id="quizRestart" hidden>Recomeçar</button><button class="button button-primary" id="quizNext" disabled>Responder para continuar</button></div></div></section>
+
+        <section class="view" id="view-notes" aria-labelledby="notesTitle"><div class="page-heading"><div><div class="eyebrow">ANOTAÇÕES PESSOAIS</div><h1 id="notesTitle">Caderno de estudo</h1><p>Registre observações, dúvidas e aplicações vinculadas a uma referência.</p></div></div><div class="notes-layout"><form class="panel note-editor" id="noteForm"><span class="eyebrow">NOVA ANOTAÇÃO</span><h3>O que você observou?</h3><label>Título<input id="noteTitle" required maxlength="90" placeholder="Ex.: A imagem do pastor" /></label><label>Referência bíblica<input id="noteReference" placeholder="Ex.: Salmo 23:1–4" /></label><label>Categoria<select id="noteCategory"><option>Observação</option><option>Dúvida</option><option>Interpretação</option><option>Aplicação</option><option>Pesquisa futura</option></select></label><label>Anotação<textarea id="noteBody" required rows="6" placeholder="Escreva sua reflexão, pergunta ou resumo..."></textarea></label><button class="button button-primary full-width">Salvar anotação</button><p class="local-only">Salva apenas neste navegador.</p></form><div class="notes-list-area"><div class="notes-list-heading"><div><span class="eyebrow">SEU CADERNO</span><h3 id="notesCount">0 anotações</h3></div><input id="notesFilter" placeholder="Filtrar anotações" aria-label="Filtrar anotações" /></div><div id="notesList" class="notes-list"></div></div></div></section>
+
+        <section class="view" id="view-saved" aria-labelledby="savedTitle"><div class="page-heading"><div><div class="eyebrow">SEU MATERIAL GUARDADO</div><h1 id="savedTitle">Favoritos e marcações</h1><p>Reúna passagens que deseja reler e revisar.</p></div></div><div class="saved-tabs"><button class="saved-tab active" data-saved-tab="favorites">Favoritos <span id="favoriteCount">0</span></button><button class="saved-tab" data-saved-tab="highlights">Destaques <span id="highlightCount">0</span></button></div><div id="savedList" class="saved-list"></div></section>
+
+        <section class="view" id="view-settings" aria-labelledby="settingsTitle"><div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS E DADOS</div><h1 id="settingsTitle">Configurações</h1><p>Controle a aparência e mantenha uma cópia dos seus dados locais.</p></div></div><div class="settings-grid"><article class="panel settings-card"><span class="eyebrow">APARÊNCIA</span><h3>Conforto de leitura</h3><div class="setting-row"><div><b>Tema escuro</b><small>Reduz a luminosidade da interface.</small></div><label class="switch"><input type="checkbox" id="darkModeSetting"><span></span></label></div><div class="setting-row"><div><b>Texto maior</b><small>Aumenta o tamanho do texto do leitor.</small></div><label class="switch"><input type="checkbox" id="largeTextSetting"><span></span></label></div></article><article class="panel settings-card"><span class="eyebrow">SEUS DADOS</span><h3>Backup e privacidade</h3><p>Notas, favoritos e progresso ficam no armazenamento local do navegador. Exporte uma cópia antes de limpar os dados do dispositivo.</p><div class="settings-actions"><button class="button button-primary" id="exportData">Exportar meus dados</button><label class="outline-button import-label">Importar backup<input type="file" id="importData" accept="application/json" hidden /></label></div><button class="danger-text" id="clearData">Apagar dados locais</button></article><article class="panel settings-card wide-card"><span class="eyebrow">SOBRE A PLATAFORMA</span><h3>Bible Study Master Omega ∞</h3><p>Versão 0.1.0 · MVP front-end local. A plataforma ainda não possui contas, sincronização, banco de dados remoto, IA integrada, mapas dinâmicos ou corpus bíblico completo.</p><div class="stack-pills"><span>HTML semântico</span><span>CSS responsivo</span><span>JavaScript modular</span><span>LocalStorage</span></div></article></div></section>
+      </div>
+      <footer class="app-footer"><span>✝ BIBLE STUDY MASTER OMEGA</span><span>FIDELIDADE · CONTEXTO · APRENDIZAGEM</span><span>VERSÃO 0.1.0</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
