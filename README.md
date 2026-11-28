@@ -1,95 +1,108 @@
-# Bible Study Master Omega ∞
+# CONECTADOS — Eternamente conectados com Cristo
 
-**Versão:** 0.1.0 — MVP funcional local  
-**Idioma:** Português (Brasil)  
-**Tecnologia:** HTML semântico, CSS responsivo e JavaScript ES Modules.  
-**Hospedagem inicial:** GitHub Pages (site estático).
+**Versão:** 0.2.0 · **Tipo:** aplicação web estática · **Idioma:** português (Brasil)
 
-O Bible Study Master Omega é uma base inicial para uma plataforma de leitura, pesquisa e aprendizagem bíblica. Esta entrega é um MVP executável, não a plataforma completa descrita no documento de visão.
+O CONECTADOS nasceu como um grupo de jovens. Este espaço digital, porém, foi pensado para qualquer pessoa que deseja conhecer Jesus Cristo, buscar Sua presença, ler as Escrituras e crescer na fé.
 
-## O que já funciona
+A identidade visual carrega o significado do nome:
 
-- Navegação por 15 áreas da plataforma.
-- Leitor com índice dos 66 livros da organização protestante, seletor de capítulo e uma amostra conferível de Salmo 23 na Almeida 1911.
-- Seleção de versículos, favoritos e destaques.
-- Estudo contextual demonstrativo de Salmo 23, com distinção entre observação textual, contexto e interpretação.
-- Pesquisa textual no conteúdo editorial cadastrado no MVP.
-- Fichas iniciais de personagens, lugares, cronologia, glossário e temas teológicos.
-- Cursos com acompanhamento local de lições.
-- Plano de leitura de sete dias e questionário de quatro questões.
-- Caderno de anotações com criação, filtro e exclusão.
-- Tema claro/escuro, ajuste de fonte, exportação e importação de backup JSON.
-- Layout responsivo, navegação por teclado e respeito à preferência por movimento reduzido.
+- **∞ / “CO” — Eternamente:** continuidade e permanência.
+- **† / “T” — Cristo:** Jesus é o centro da mensagem e da caminhada.
+- **CONECTADOS:** eternamente conectados com Cristo.
 
-## Limitações conhecidas e declaradas
+## O que existe nesta versão
 
-- O texto integral da Bíblia ainda **não** foi importado. O leitor só exibe Salmo 23; outras referências são sinalizadas como indisponíveis no corpus local.
-- A lista inicial de 66 livros segue a organização protestante. Uma versão para múltiplos cânones deverá permitir escolher/identificar o cânon e incluir livros deuterocanônicos e outras particularidades editoriais sem misturar tradições.
-- Os estudos, personagens, lugares, cronologia, glossário e temas são amostras editoriais iniciais, não uma enciclopédia completa.
-- Não há cadastro, login, banco remoto, sincronização, painel administrativo, mapas interativos, IA bíblica ou emissão de certificados.
-- Notas, favoritos, destaques, preferências e progresso ficam no `localStorage` do navegador. Limpar dados do navegador pode apagá-los; use a exportação de backup.
-- Não há pesquisa bíblica de texto integral. A busca percorre somente os registros incorporados ao MVP.
+### Experiência de entrada e apresentação
+- Abertura cinematográfica na primeira visita, com opção de entrar ou pular.
+- Possibilidade de rever a abertura em **Nossa identidade**.
+- Página inicial pública com caminhos para conhecer Jesus, ler a Bíblia, orar e conhecer o grupo.
+- Páginas **Conhecer Jesus**, **Momento de oração** e **Nossa identidade**.
+- Identidade visual baseada no logotipo fornecido, com fundo escuro, marfim e dourado discreto.
+
+### Estudo bíblico e aprendizagem
+- Leitor com índice dos 66 livros da organização protestante e Salmo 23 como amostra textual local.
+- Seleção e marcação de versículos da amostra.
+- Estudo demonstrativo do Salmo 23.
+- Pesquisa no catálogo local.
+- Fichas introdutórias de personagens, lugares, cronologia, glossário e temas teológicos.
+- Trilhas de cursos por níveis e registro local de lições marcadas.
+- Plano introdutório de sete leituras e questionário.
+
+### Espaço pessoal
+- Caderno de anotações.
+- Registro de oração salvo como anotação local.
+- Favoritos e destaques.
+- Progresso de leitura e de cursos.
+- Exportação e importação de backup JSON.
+- Tema claro/escuro e ajuste do tamanho do texto bíblico.
+
+## Limites conhecidos — transparência editorial
+
+Esta é uma aplicação front-end local. **Não** há cadastro, login, autenticação, banco remoto, sincronização entre dispositivos, assistente de IA, agenda de encontros ou mapas interativos conectados.
+
+O índice apresenta 66 livros da organização protestante, mas **o texto integral da Bíblia não está integrado**. O Salmo 23 é a amostra textual local desta versão. Outros capítulos são indicados como indisponíveis, em vez de receber conteúdo inventado ou sem procedência.
+
+Os cursos apresentam trilhas e permitem registrar lições marcadas, mas ainda não contêm todas as aulas completas, avaliações acadêmicas ou certificados. A pesquisa consulta apenas o catálogo local. As áreas de personagens, lugares, cronologia e glossário são amostras iniciais.
+
+Os registros de oração, notas, favoritos, destaques e progresso ficam no `localStorage` do navegador usado. Eles não são enviados a uma conta, não sincronizam e podem ser perdidos ao apagar os dados do navegador. Use **Configurações → Exportar meus dados** para guardar um backup.
 
 ## Executar localmente
 
-Como o projeto usa módulos JavaScript, abra-o por um servidor HTTP local em vez de usar `file://`.
+É recomendável abrir o projeto por um servidor local para que os módulos JavaScript sejam carregados corretamente.
 
-Com Python:
+Com Python 3:
 
 ```bash
 python -m http.server 8000
 ```
 
-Depois, acesse `http://localhost:8000`.
+Depois, abra `http://localhost:8000` no navegador, dentro da pasta do projeto.
 
-Ou utilize a extensão Live Server do seu editor de código.
+Também é possível usar a extensão Live Server no Visual Studio Code.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório novo no GitHub.
-2. Envie o conteúdo desta pasta para a raiz do repositório (não envie somente o ZIP).
-3. Abra **Settings → Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**.
-5. Selecione a branch principal e a pasta `/ (root)`; salve.
-6. Aguarde a publicação do GitHub Pages e abra o endereço informado na própria página de configurações.
+1. Envie o conteúdo desta pasta para a raiz do repositório.
+2. No GitHub, abra **Settings → Pages**.
+3. Em **Build and deployment**, selecione **Deploy from a branch**.
+4. Selecione a branch `main` e a pasta `/(root)`.
+5. Salve e aguarde a publicação indicada pelo GitHub.
 
-O MVP utiliza caminhos relativos e não exige build nem chaves de API.
+O site usa caminhos relativos e pode ser hospedado em um repositório de projeto. Ajuste `sitemap.xml` para a URL final quando o domínio ou nome do repositório mudar.
 
 ## Estrutura
 
 ```text
-bible-study-master-omega/
+CONECTADOS/
 ├── index.html
 ├── styles.css
+├── app.js
+├── data.js
 ├── favicon.svg
 ├── robots.txt
 ├── sitemap.xml
-├── src/
-│   ├── app.js       # navegação, estado local, interações e renderização
-│   └── data.js      # dados editoriais e amostras
+├── assets/
+│   ├── conectados-logo.webp
+│   └── conectados-logo-original.png
 └── docs/
-    ├── 01-visao-do-produto.md
-    ├── 02-arquitetura.md
-    ├── 03-design.md
-    ├── 04-conteudo-e-fontes.md
-    ├── 05-implementacao.md
-    ├── 06-testes-e-auditoria.md
-    └── 07-publicacao-e-manutencao.md
 ```
 
-## Direitos e atribuição do texto de demonstração
+## Princípios editoriais
 
-O único capítulo bíblico incorporado nesta versão é Salmo 23, identificado como **Almeida 1911**. A fonte consultada declara o texto em domínio público e informa sua procedência. A atribuição e o link de conferência estão no leitor e em `docs/04-conteudo-e-fontes.md`.
+1. Jesus Cristo permanece no centro da identidade e da mensagem.
+2. O texto bíblico, o contexto histórico, a interpretação teológica e a aplicação prática devem ser diferenciados.
+3. Referências bíblicas não devem ser inventadas.
+4. Datas, autoria, genealogias e reconstruções históricas devem indicar incertezas quando existirem.
+5. Tradições cristãs distintas devem ser identificadas quando houver divergências relevantes.
+6. Traduções protegidas por direitos autorais só podem ser integradas com licença adequada.
+7. A IA, quando for implementada, deverá usar fontes rastreáveis e declarar limites.
+8. Nenhuma funcionalidade deve ser anunciada como pronta sem implementação e teste.
 
-A situação jurídica e os termos de cada tradução devem ser verificados individualmente antes de importar qualquer outro corpus. Não assuma que uma tradução moderna é de domínio público apenas por estar disponível na internet.
+## Próximas versões recomendadas
 
-## Próximas etapas recomendadas
+- **0.3:** corpus bíblico legalmente autorizado, navegação real por livro/capítulo, referências cruzadas e histórico de leitura.
+- **0.4:** aulas completas com conteúdo, exercícios, revisão e bibliografia.
+- **0.5:** fontes acadêmicas, idiomas bíblicos, cronologia e mapas com procedência.
+- **1.0:** backend, contas, sincronização, gestão editorial e assistente de pesquisa bíblica com referências verificáveis.
 
-1. Selecionar e documentar os cânones que a plataforma suportará.
-2. Importar um corpus completo com procedência e licença conferidas, e validar automaticamente a contagem de livros/capítulos/versículos.
-3. Migrar a camada de dados pessoais para PostgreSQL com autenticação e políticas de acesso seguras.
-4. Criar CMS/editorial workflow para revisar estudos e referências antes da publicação.
-5. Construir pesquisa de texto integral, referências cruzadas e relações entre personagens/lugares/passagens.
-6. Só então integrar um assistente de IA com recuperação de fontes e citações verificáveis.
-
-Consulte os sete documentos em `docs/` antes de ampliar o projeto.
+Consulte `docs/` para visão do produto, design, arquitetura, fontes e plano de qualidade.

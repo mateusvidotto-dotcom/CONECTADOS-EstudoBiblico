@@ -1,40 +1,27 @@
-# Documento 1 — Visão do produto
+# 01 — Visão do produto
 
 ## Propósito
 
-Construir um ambiente digital integrado para leitura, investigação e aprendizagem bíblica, capaz de atender iniciantes e estudantes avançados sem confundir texto bíblico, contexto histórico, interpretação teológica e aplicação pessoal.
+O CONECTADOS é uma iniciativa de um grupo de jovens com uma porta digital aberta a todos. Seu propósito é apontar para Jesus Cristo e oferecer caminhos para conhecer Cristo, ler e compreender as Escrituras, orar e crescer em comunhão.
 
-## Públicos
+## Público
 
-- **Iniciante:** precisa entender a estrutura da Bíblia, referências, gêneros e contexto.
-- **Leitor constante:** deseja planos, marcações, anotações e histórico.
-- **Estudante intermediário:** procura personagens, cronologia, lugares e relações entre textos.
-- **Estudante avançado:** necessita de exegese, línguas originais, história da interpretação e bibliografia identificada.
-- **Editor/revisor:** precisa manter conteúdo, fontes e licenças sob controle.
+- Pessoas que estão começando a conhecer a fé cristã.
+- Pessoas que desejam retomar uma rotina de leitura e oração.
+- Jovens do grupo CONECTADOS e pessoas de suas comunidades.
+- Estudantes que desejam estudar a Bíblia com mais contexto e profundidade.
 
-## Proposta de valor
+## Promessa
 
-Uma passagem pode ser conectada a seu contexto literário, histórico, geográfico, personagens, temas e ferramentas pessoais. As áreas não devem funcionar como páginas isoladas.
+Não prometer experiências espirituais automáticas, respostas instantâneas ou substituição de comunidade e acompanhamento pastoral. Oferecer conteúdo organizado, fontes transparentes e ferramentas de aprendizagem.
 
-## Princípios editoriais
+## Caminhos centrais
 
-1. Bíblia como fonte primária do conteúdo bíblico.
-2. Referência verificável para afirmações factuais.
-3. Distinção explícita entre texto, contexto, interpretação, hipótese e conteúdo didático original.
-4. Correntes cristãs identificadas quando houver divergência relevante.
-5. Nenhuma afirmação de consenso quando o tema for debatido.
-6. Transparência sobre lacunas de dados.
-7. Qualidade e rastreabilidade antes de volume.
+1. **Conhecer Jesus:** introdução aos Evangelhos e à mensagem cristã.
+2. **Permanecer na Palavra:** leitura, contexto, estudo e anotações.
+3. **Buscar em oração:** espaço de pausa, reflexão e registro pessoal.
+4. **Caminhar em comunhão:** apresentar a identidade e o propósito do grupo sem fechar a plataforma a quem não faz parte dele.
 
-## Escopo desta versão 0.1.0
+## Princípios de experiência
 
-MVP front-end que valida navegação, direção visual, leitor de demonstração, estudo de passagem, busca local, ferramentas pessoais e progresso. Não é uma Bíblia digital completa nem um sistema de produção com usuários remotos.
-
-## Indicadores a acompanhar quando houver usuários
-
-- Conclusão de tarefas de leitura e estudo.
-- Retorno ao plano de leitura (sem metas punitivas).
-- Uso das ferramentas de anotações e favoritos.
-- Taxa de buscas sem resultado.
-- Erros de referência e conteúdo reportados.
-- Acessibilidade e tempo de carregamento em celular.
+A abertura cinematográfica é breve, pode ser pulada e pode ser revista. A navegação principal oferece rotas claras para iniciantes e para quem deseja estudar de forma aprofundada. A experiência de leitura prioriza legibilidade, acessibilidade e transparência sobre o conteúdo realmente disponível.

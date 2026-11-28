@@ -3,53 +3,74 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#182a3a" />
-  <meta name="description" content="Bible Study Master Omega — ambiente organizado para leitura, pesquisa e estudo bíblico com fontes identificadas." />
-  <title>Bible Study Master Omega — Estude com profundidade</title>
+  <meta name="theme-color" content="#07090d" />
+  <meta name="description" content="CONECTADOS — eternamente conectados com Cristo. Um espaço aberto para conhecer Jesus, permanecer na Palavra, orar e crescer na fé." />
+  <title>CONECTADOS — Eternamente conectados com Cristo</title>
+  <link rel="preload" as="image" href="assets/conectados-logo.webp" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content="Bible Study Master Omega" />
-  <meta property="og:description" content="Leitura, pesquisa e aprendizagem bíblica em um só lugar." />
+  <meta property="og:title" content="CONECTADOS — Eternamente conectados com Cristo" />
+  <meta property="og:description" content="Um espaço aberto para buscar a presença de Jesus Cristo, conhecer as Escrituras e caminhar em comunhão." />
 </head>
-<body>
+<body class="intro-active">
+  <div class="cinematic-intro is-visible" id="introScreen" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introDescription">
+    <div class="intro-atmosphere" aria-hidden="true"><span class="intro-light intro-light-one"></span><span class="intro-light intro-light-two"></span><span class="intro-cross-glow">†</span><span class="intro-grain"></span></div>
+    <div class="intro-topline"><span class="intro-line"></span> UM CONVITE PARA SE APROXIMAR DE JESUS CRISTO <span class="intro-line"></span></div>
+    <div class="intro-center">
+      <div class="intro-logo-frame"><img src="assets/conectados-logo.webp" alt="Logotipo CONECTADOS: o infinito integrado ao nome e a cruz de Cristo" width="1584" height="993" /></div>
+      <p class="intro-overline">NÃO É SOBRE UM GRUPO. É SOBRE CRISTO.</p>
+      <h1 id="introTitle">Eternamente conectados<br /><em>com Cristo.</em></h1>
+      <p class="intro-description" id="introDescription">Um espaço aberto para quem deseja conhecer Jesus, permanecer em Sua Palavra e caminhar com Ele.</p>
+      <div class="intro-actions">
+        <button class="intro-enter" id="enterExperience">ENTRAR NA JORNADA <span aria-hidden="true">↗</span></button>
+        <button class="intro-skip" id="skipIntro">Pular abertura</button>
+      </div>
+    </div>
+    <div class="intro-bottom"><span>INFINITO · ETERNAMENTE</span><span class="intro-bottom-mark">†</span><span>CRISTO · O CENTRO</span></div>
+  </div>
+
   <div class="app-shell">
+
     <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" data-view="home" aria-label="Bible Study Master Omega — início">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4v32M8 15h24"/><path d="M9 8c4 3 7 4 11 4s7-1 11-4" opacity=".55"/></svg></span>
-        <span class="brand-copy"><strong>BIBLE STUDY</strong><small>MASTER OMEGA <b>∞</b></small></span>
+      <a class="brand" href="#inicio" data-view="home" aria-label="Conectados — início">
+        <span class="brand-image-frame"><img class="brand-image" src="assets/conectados-logo.webp" alt="CONECTADOS" width="1584" height="993" /></span>
+        <span class="brand-tagline">ETERNAMENTE CONECTADOS COM CRISTO</span>
       </a>
       <div class="sidebar-scroll">
-        <div class="nav-group-label">VISÃO GERAL</div>
+        <div class="nav-group-label">COMECE POR AQUI</div>
         <nav class="nav-list">
           <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Início</button>
+          <button class="nav-item" data-view="journey"><span class="nav-icon">✧</span>Conhecer Jesus</button>
+          <button class="nav-item" data-view="prayer"><span class="nav-icon">◌</span>Momento de oração</button>
+          <button class="nav-item" data-view="about"><span class="nav-icon">∞</span>Nossa identidade</button>
+        </nav>
+        <div class="nav-group-label">PALAVRA E ESTUDO</div>
+        <nav class="nav-list">
           <button class="nav-item" data-view="reader"><span class="nav-icon">▤</span>Leitor bíblico</button>
           <button class="nav-item" data-view="study"><span class="nav-icon">⌕</span>Estudar passagem</button>
-          <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Pesquisa avançada</button>
-        </nav>
-        <div class="nav-group-label">BIBLIOTECA</div>
-        <nav class="nav-list">
+          <button class="nav-item" data-view="search"><span class="nav-icon">⌖</span>Pesquisa bíblica</button>
           <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span>Personagens</button>
           <button class="nav-item" data-view="timeline"><span class="nav-icon">◷</span>Cronologia</button>
           <button class="nav-item" data-view="places"><span class="nav-icon">⌖</span>Lugares bíblicos</button>
           <button class="nav-item" data-view="dictionary"><span class="nav-icon">Aa</span>Dicionário</button>
           <button class="nav-item" data-view="theology"><span class="nav-icon">✧</span>Teologia</button>
         </nav>
-        <div class="nav-group-label">APRENDIZAGEM</div>
+        <div class="nav-group-label">CRESCIMENTO</div>
         <nav class="nav-list">
-          <button class="nav-item" data-view="courses"><span class="nav-icon">▣</span>Cursos</button>
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▣</span>Cursos bíblicos</button>
           <button class="nav-item" data-view="plan"><span class="nav-icon">☷</span>Plano de leitura</button>
           <button class="nav-item" data-view="quiz"><span class="nav-icon">✓</span>Questionários</button>
         </nav>
         <div class="nav-group-label">MEU ESPAÇO</div>
         <nav class="nav-list">
-          <button class="nav-item" data-view="notes"><span class="nav-icon">✎</span>Caderno de estudo</button>
-          <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span>Favoritos e marcações</button>
+          <button class="nav-item" data-view="notes"><span class="nav-icon">✎</span>Caderno pessoal</button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span>Favoritos e destaques</button>
           <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Configurações</button>
         </nav>
       </div>
       <div class="sidebar-bottom">
-        <div class="privacy-note"><span class="privacy-dot"></span><span>Seus dados ficam neste dispositivo</span></div>
-        <div class="sidebar-version">VERSÃO 0.1.0 · MVP LOCAL</div>
+        <div class="privacy-note"><span class="privacy-dot"></span><span>Seu espaço pessoal fica neste dispositivo</span></div>
+        <div class="sidebar-version">CONECTADOS · VERSÃO 0.2.0</div>
       </div>
     </aside>
 
@@ -57,41 +78,102 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="icon-button menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
-          <div class="breadcrumb"><span>Biblioteca</span><span class="crumb-sep">/</span><strong id="currentSection">Início</strong></div>
+          <div class="breadcrumb"><span>CONECTADOS</span><span class="crumb-sep">/</span><strong id="currentSection">Início</strong></div>
         </div>
         <div class="topbar-actions">
           <form class="global-search" id="globalSearchForm" role="search">
             <span aria-hidden="true">⌕</span>
-            <input type="search" id="globalSearchInput" placeholder="Buscar passagem, tema ou personagem..." aria-label="Buscar na plataforma" />
+            <input type="search" id="globalSearchInput" placeholder="Buscar na Palavra, temas ou pessoas..." aria-label="Buscar na plataforma" />
             <kbd>Enter</kbd>
           </form>
           <button class="icon-button" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
-          <button class="profile-button" data-view="settings" aria-label="Abrir configurações"><span>ES</span></button>
+          <button class="profile-button" data-view="about" aria-label="Conheça o Conectados"><span>∞</span></button>
         </div>
       </header>
 
       <div class="content-wrap" id="content" tabindex="-1">
         <section class="view active" id="view-home" aria-labelledby="homeTitle">
-          <div class="welcome-row">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> UM ESPAÇO PARA APRENDER E INVESTIGAR</div><h1 id="homeTitle">A Palavra merece<br><em>ser estudada.</em></h1><p class="lead">Leia com atenção. Investigue o contexto. Construa entendimento com fontes e referências.</p></div>
-            <div class="welcome-seal" aria-hidden="true"><div class="seal-cross">✝</div><span>VERDADE · CONTEXTO · SABEDORIA</span></div>
+          <section class="connected-hero">
+            <div class="connected-hero-bg" aria-hidden="true"><span class="hero-halo"></span><span class="hero-ray hero-ray-one"></span><span class="hero-ray hero-ray-two"></span><span class="hero-cross">†</span></div>
+            <div class="connected-hero-copy">
+              <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> UM ESPAÇO ABERTO A TODOS</div>
+              <h1 id="homeTitle">Eternamente conectados<br /><em>com Cristo.</em></h1>
+              <p class="connected-lead">Um lugar para conhecer Jesus, permanecer na Palavra, buscar Sua presença e crescer na fé — esteja você começando agora ou caminhando há anos.</p>
+              <div class="connected-actions">
+                <button class="button button-gold" data-view="journey">Começar minha jornada <span>↗</span></button>
+                <button class="button button-outline-light" data-view="reader">Abrir a Bíblia</button>
+              </div>
+              <div class="hero-scripture-note"><span class="hero-scripture-symbol">✧</span><span>“Permanecei em mim.”<small>João 15:4 · referência para meditação</small></span></div>
+            </div>
+            <div class="connected-hero-brand"><img src="assets/conectados-logo.webp" alt="Marca CONECTADOS com o infinito e a cruz" width="1584" height="993" /><span>ETERNAMENTE CONECTADOS COM CRISTO</span></div>
+            <div class="hero-bottom-line"><span>FÉ</span><i></i><span>PALAVRA</span><i></i><span>COMUNHÃO</span></div>
+          </section>
+
+          <section class="welcome-statement">
+            <span class="statement-cross" aria-hidden="true">†</span>
+            <div><span class="eyebrow">O CENTRO DE TUDO</span><h2>Não é sobre nós. <em>É sobre Jesus.</em></h2><p>O Conectados nasceu como um grupo de jovens, mas este espaço não é exclusivo do grupo. Ele está aberto a qualquer pessoa que deseje buscar a presença de Jesus Cristo, aprender sobre Ele e caminhar em Sua direção.</p></div>
+          </section>
+
+          <div class="section-heading connected-section-heading"><div><div class="eyebrow">POR ONDE COMEÇAR</div><h2>Há um caminho para cada etapa da jornada</h2></div><span class="subtle-text">Sem pressa. Com propósito.</span></div>
+          <div class="path-grid">
+            <button class="path-card path-card-dark" data-view="journey"><span class="path-number">01 / CONHECER</span><span class="path-icon">✧</span><strong>Quero conhecer Jesus</strong><p>Comece pelos Evangelhos e descubra o que Jesus ensinou, como viveu e por que Ele é o centro da fé cristã.</p><span class="path-link">Dar o primeiro passo <b>↗</b></span></button>
+            <button class="path-card" data-view="reader"><span class="path-number">02 / PERMANECER</span><span class="path-icon">▤</span><strong>Quero ler a Bíblia</strong><p>Leia, observe o contexto, guarde passagens e aprenda a construir uma compreensão cuidadosa das Escrituras.</p><span class="path-link">Abrir o leitor <b>↗</b></span></button>
+            <button class="path-card" data-view="prayer"><span class="path-number">03 / BUSCAR</span><span class="path-icon">◌</span><strong>Quero ter um momento com Deus</strong><p>Encontre um espaço de pausa, leitura e oração para apresentar a Deus suas dúvidas, gratidão e pedidos.</p><span class="path-link">Ir para oração <b>↗</b></span></button>
+            <button class="path-card" data-view="about"><span class="path-number">04 / CAMINHAR</span><span class="path-icon">∞</span><strong>Quero caminhar em comunhão</strong><p>Conheça a história, o propósito e os valores do Conectados: uma comunidade com Cristo no centro.</p><span class="path-link">Conhecer o Conectados <b>↗</b></span></button>
           </div>
-          <div class="hero-card">
-            <div class="hero-card-text"><span class="pill pill-gold">CONTINUE DE ONDE PAROU</span><h2>Uma jornada começa<br>com uma passagem.</h2><p>Explore o Salmo 23 e conheça o fluxo de leitura e estudo contextual da plataforma.</p><button class="button button-light" data-view="reader">Abrir o leitor <span>→</span></button></div>
-            <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-book"><div class="book-spine"></div><div class="book-page"></div><div class="book-cross">✝</div></div><div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div><div class="art-caption">BIBLIOTECA DE ESTUDO<br><b>EST. MMXXVI</b></div></div>
-          </div>
-          <div class="section-heading"><div><div class="eyebrow">SEU AMBIENTE DE ESTUDO</div><h2>Continue explorando</h2></div><span class="subtle-text">Ferramentas conectadas</span></div>
+
+          <section class="brand-meaning panel">
+            <div class="brand-meaning-mark"><img src="assets/conectados-logo.webp" alt="Símbolo visual do Conectados" width="1584" height="993" /></div>
+            <div class="brand-meaning-copy"><span class="eyebrow">O SIGNIFICADO DO NOME</span><h2>Uma identidade. Uma direção. <em>Um só centro.</em></h2><p>O infinito representa o “CO”: <strong>eternamente</strong>. A cruz ocupa o lugar do “T”: <strong>Cristo</strong>. Juntos, expressam aquilo que queremos viver e anunciar: <strong>eternamente conectados com Cristo.</strong></p><button class="text-button" data-view="about">Conheça nossa essência <span>→</span></button></div>
+          </section>
+
+          <div class="section-heading connected-section-heading"><div><div class="eyebrow">CRESCER NA PALAVRA</div><h2>Conhecimento que conduz a uma fé mais consciente</h2></div><span class="subtle-text">Estudo com reverência e contexto</span></div>
           <div class="feature-grid">
-            <button class="feature-card" data-view="study"><span class="feature-icon icon-amber">⌕</span><span class="feature-title">Estudar passagem</span><span class="feature-desc">Contexto, estrutura, exegese e interpretação.</span><span class="feature-arrow">↗</span></button>
-            <button class="feature-card" data-view="characters"><span class="feature-icon icon-blue">♙</span><span class="feature-title">Personagens bíblicos</span><span class="feature-desc">Histórias, relações e referências bíblicas.</span><span class="feature-arrow">↗</span></button>
-            <button class="feature-card" data-view="timeline"><span class="feature-icon icon-green">◷</span><span class="feature-title">Linha do tempo</span><span class="feature-desc">Períodos e acontecimentos em perspectiva.</span><span class="feature-arrow">↗</span></button>
-            <button class="feature-card" data-view="courses"><span class="feature-icon icon-purple">▣</span><span class="feature-title">Cursos e trilhas</span><span class="feature-desc">Aprendizagem progressiva, do início ao avançado.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="study"><span class="feature-icon icon-amber">⌕</span><span class="feature-title">Estudar uma passagem</span><span class="feature-desc">Contexto, estrutura, interpretação e aplicação cuidadosa.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="characters"><span class="feature-icon icon-blue">♙</span><span class="feature-title">Conhecer personagens</span><span class="feature-desc">Pessoas e acontecimentos a partir das referências bíblicas.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="timeline"><span class="feature-icon icon-green">◷</span><span class="feature-title">Explorar a história</span><span class="feature-desc">Períodos, cronologia e contexto histórico com ressalvas.</span><span class="feature-arrow">↗</span></button>
+            <button class="feature-card" data-view="courses"><span class="feature-icon icon-purple">▣</span><span class="feature-title">Aprender em etapas</span><span class="feature-desc">Cursos e trilhas para avançar desde os fundamentos.</span><span class="feature-arrow">↗</span></button>
           </div>
-          <div class="dashboard-grid">
-            <article class="panel reading-panel"><div class="panel-heading"><div><span class="eyebrow">PLANO EM ANDAMENTO</span><h3>Primeiros passos nos Salmos</h3></div><span class="panel-kicker">7 DIAS</span></div><div class="progress-meta"><span id="planProgressLabel">0 de 7 leituras concluídas</span><strong id="planProgressPercent">0%</strong></div><div class="progress-track"><span id="planProgressBar" style="width:0%"></span></div><div class="day-strip" id="homeDayStrip"></div><button class="text-button" data-view="plan">Ver plano completo <span>→</span></button></article>
-            <article class="panel verse-panel"><div class="panel-heading"><div><span class="eyebrow">PASSAGEM EM DESTAQUE</span><h3>Salmo 23:1</h3></div><span class="source-tag">ALMEIDA 1911</span></div><blockquote>“O Senhor é o meu pastor, nada me faltará.”</blockquote><div class="verse-footer"><span>Salmos · Poesia hebraica</span><button class="bookmark-mini" id="homeVerseSave" aria-label="Salvar Salmo 23:1">☆</button></div></article>
+
+          <div class="dashboard-grid connected-dashboard">
+            <article class="panel reading-panel"><div class="panel-heading"><div><span class="eyebrow">SUA CAMINHADA DE LEITURA</span><h3>Primeiros passos nos Salmos</h3></div><span class="panel-kicker">7 LEITURAS</span></div><div class="progress-meta"><span id="planProgressLabel">0 de 7 leituras concluídas</span><strong id="planProgressPercent">0%</strong></div><div class="progress-track"><span id="planProgressBar" style="width:0%"></span></div><div class="day-strip" id="homeDayStrip"></div><button class="text-button" data-view="plan">Continuar plano de leitura <span>→</span></button></article>
+            <article class="panel verse-panel"><div class="panel-heading"><div><span class="eyebrow">UMA PASSAGEM PARA MEDITAR</span><h3>Salmo 23:1</h3></div><span class="source-tag">ALMEIDA 1911</span></div><blockquote>“O Senhor é o meu pastor, nada me faltará.”</blockquote><div class="verse-footer"><span>Salmos · poesia hebraica</span><button class="bookmark-mini" id="homeVerseSave" aria-label="Salvar Salmo 23:1">☆</button></div></article>
           </div>
-          <div class="disclaimer-line"><span class="info-dot">i</span> Esta é uma versão inicial: a amostra bíblica disponível está identificada; o corpus completo, backend e assistente de IA ainda não foram integrados.</div>
+          <div class="disclaimer-line"><span class="info-dot">i</span> A plataforma está em desenvolvimento. A amostra bíblica disponível está identificada; o corpus completo, as contas, a sincronização e a IA ainda não foram integrados.</div>
+        </section>
+
+        <section class="view" id="view-journey" aria-labelledby="journeyTitle">
+          <div class="journey-hero panel"><div class="journey-hero-content"><span class="eyebrow">UM PRIMEIRO PASSO, OU UM NOVO COMEÇO</span><h1 id="journeyTitle">Conhecer Jesus.<br /><em>Caminhar com Ele.</em></h1><p>Você não precisa chegar sabendo tudo. A fé cristã começa olhando para Jesus e descobrindo, nas Escrituras, quem Ele é e o que ensinou.</p><div class="connected-actions"><button class="button button-gold" data-view="reader">Começar pelo Evangelho <span>↗</span></button><button class="button button-outline-light" data-view="prayer">Separar um momento de oração</button></div></div><div class="journey-cross-art" aria-hidden="true"><span>†</span><i></i><b></b></div></div>
+          <div class="section-heading"><div><div class="eyebrow">UM CAMINHO POSSÍVEL</div><h2>Quatro práticas para orientar sua caminhada</h2></div></div>
+          <div class="journey-steps">
+            <article class="journey-step"><span>01</span><div><h3>Olhe para Jesus</h3><p>Leia um dos Evangelhos. Observe suas palavras, atitudes, encontros e a maneira como os autores apresentam sua identidade e missão.</p><small>Para começar: Marcos 1–2 · Lucas 15 · João 1</small></div></article>
+            <article class="journey-step"><span>02</span><div><h3>Permaneça na Palavra</h3><p>Leia uma passagem inteira quando possível. Pergunte o que o texto diz, a quem se dirige, como se organiza e o que não devemos concluir sem evidências.</p><small>Para meditar: João 15:1–11</small></div></article>
+            <article class="journey-step"><span>03</span><div><h3>Converse com Deus</h3><p>Ore com sinceridade. Apresente gratidão, dúvidas, pedidos e decisões. A oração não é uma fórmula para controlar Deus nem uma prova de que você precisa sentir algo específico.</p><small>Para ler: Mateus 6:5–13 · Salmo 62</small></div></article>
+            <article class="journey-step"><span>04</span><div><h3>Caminhe em comunhão</h3><p>Procure relacionamentos cristãos saudáveis, aprenda com outras pessoas e pratique amor, serviço, perdão e cuidado no cotidiano.</p><small>Para estudar: Atos 2:42–47 · Hebreus 10:24–25</small></div></article>
+          </div>
+          <div class="journey-callout"><span class="callout-cross">†</span><div><span class="eyebrow">VOCÊ NÃO PRECISA CAMINHAR SOZINHO</span><h2>Uma comunidade existe para apontar para Cristo, não para ocupar o lugar dEle.</h2><p>O Conectados é um grupo de jovens, mas este espaço foi pensado para acolher toda pessoa que deseja conhecer Jesus e crescer na fé.</p><button class="text-button" data-view="about">Conhecer a história e os valores do grupo <span>→</span></button></div></div>
+        </section>
+
+        <section class="view" id="view-prayer" aria-labelledby="prayerTitle">
+          <div class="prayer-hero"><div class="eyebrow"><span class="eyebrow-line"></span> PARE. LEIA. CONVERSE COM DEUS.</div><h1 id="prayerTitle">Um momento de<br /><em>presença e oração.</em></h1><p>Não é uma apresentação. Não é uma meta. É um espaço para se voltar a Deus com sinceridade, tendo as Escrituras como referência.</p><span class="prayer-reference">SALMO 27 · JOÃO 15:1–11 · MATEUS 6:5–13</span></div>
+          <div class="prayer-layout">
+            <div class="prayer-guide">
+              <article class="prayer-step"><span>01</span><div><h3>Faça uma pausa</h3><p>Afaste por alguns instantes as distrações. Não tente produzir uma emoção. Apenas reserve um tempo para estar diante de Deus.</p></div></article>
+              <article class="prayer-step"><span>02</span><div><h3>Leia as Escrituras</h3><p>Escolha uma passagem e leia com atenção. Observe o que ela revela sobre Deus, sobre as pessoas e sobre a vida.</p><button class="text-button" data-view="reader">Abrir o leitor bíblico <span>→</span></button></div></article>
+              <article class="prayer-step"><span>03</span><div><h3>Ore com sinceridade</h3><p>Fale com Deus sobre o que está no seu coração: gratidão, confissão, pedidos, preocupações e aquilo que você ainda não compreende.</p></div></article>
+              <article class="prayer-step"><span>04</span><div><h3>Leve a reflexão para a vida</h3><p>Pense em uma atitude concreta de amor, verdade, serviço ou reconciliação que esteja de acordo com o que você leu.</p></div></article>
+            </div>
+            <form class="prayer-journal panel" id="prayerForm"><span class="eyebrow">SEU REGISTRO PESSOAL</span><h2>O que deseja apresentar a Deus?</h2><p>Este registro é privado neste navegador. Escreva apenas o que se sentir confortável em guardar.</p><label for="prayerText">Minha oração, gratidão ou reflexão</label><textarea id="prayerText" rows="7" maxlength="3000" placeholder="Escreva com suas próprias palavras..."></textarea><button class="button button-primary full-width" type="submit">Guardar no meu caderno <span>↗</span></button><small>O conteúdo será salvo localmente como uma anotação da categoria “Oração”.</small></form>
+          </div>
+        </section>
+
+        <section class="view" id="view-about" aria-labelledby="aboutTitle">
+          <div class="about-hero panel"><div class="about-logo"><img src="assets/conectados-logo.webp" alt="Logotipo oficial do CONECTADOS" width="1584" height="993" /></div><div class="about-intro"><span class="eyebrow">NOSSA IDENTIDADE</span><h1 id="aboutTitle">CONECTADOS.<br /><em>Eternamente com Cristo.</em></h1><p>Mais do que um nome, uma lembrança diária de quem deve estar no centro da nossa vida, da nossa comunidade e de tudo o que construímos.</p></div></div>
+          <div class="name-meaning-grid"><article class="name-meaning-card"><span class="meaning-symbol">∞</span><span class="eyebrow">O “CO”</span><h2>Eternamente</h2><p>O infinito expressa continuidade: uma conexão que aponta para além de um momento, de um encontro ou de uma fase da vida.</p></article><article class="name-meaning-card meaning-cross-card"><span class="meaning-symbol">†</span><span class="eyebrow">O “T”</span><h2>Cristo</h2><p>A cruz ocupa o lugar do “T” e aponta para Jesus Cristo. Ele não é um detalhe da identidade: é o centro da mensagem e da caminhada.</p></article></div>
+          <section class="about-statement"><span class="eyebrow">O SIGNIFICADO COMPLETO</span><h2>ETERNAMENTE CONECTADOS <em>COM CRISTO.</em></h2><p>O Conectados é um grupo de jovens. Este site, porém, não é apenas para quem faz parte do grupo: é um espaço aberto a qualquer pessoa que deseja buscar a presença de Jesus Cristo, conhecer as Escrituras e crescer em fé, amor e comunhão.</p></section>
+          <div class="section-heading"><div><div class="eyebrow">NOSSOS COMPROMISSOS</div><h2>O que queremos cultivar</h2></div></div>
+          <div class="values-grid"><article><span>01</span><h3>Cristo no centro</h3><p>Jesus é a referência da nossa mensagem, identidade e serviço.</p></article><article><span>02</span><h3>Fidelidade à Palavra</h3><p>Valorizar as Escrituras, o contexto e a responsabilidade ao ensinar.</p></article><article><span>03</span><h3>Comunhão verdadeira</h3><p>Acolher, ouvir, servir e caminhar com respeito e humildade.</p></article><article><span>04</span><h3>Fé que se vive</h3><p>Buscar coerência entre aquilo que confessamos e a maneira como tratamos as pessoas.</p></article></div>
+          <div class="about-cta"><div><span class="eyebrow">ESTE CONVITE TAMBÉM É PARA VOCÊ</span><h2>Não importa em que ponto da caminhada você está.</h2><p>Comece conhecendo Jesus, lendo a Palavra ou separando um momento de oração.</p></div><div class="about-cta-actions"><button class="button button-gold" data-view="journey">Começar agora <span>↗</span></button><button class="outline-button" id="replayIntro">Rever abertura</button></div></div>
         </section>
 
         <section class="view" id="view-reader" aria-labelledby="readerTitle">
@@ -138,17 +220,17 @@
 
         <section class="view" id="view-quiz" aria-labelledby="quizTitle"><div class="page-heading"><div><div class="eyebrow">VERIFIQUE O QUE COMPREENDEU</div><h1 id="quizTitle">Questionário</h1><p>Questões introdutórias sobre o Salmo 23 e sua leitura contextual.</p></div><span class="counter-chip">NÍVEL INICIANTE</span></div><div class="quiz-wrap panel" id="quizWrap"><div class="quiz-top"><span class="eyebrow" id="quizCounter">QUESTÃO 1 DE 4</span><div class="quiz-progress"><span id="quizProgress"></span></div></div><div id="quizQuestion"></div><div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div><div class="quiz-footer"><button class="outline-button" id="quizRestart" hidden>Recomeçar</button><button class="button button-primary" id="quizNext" disabled>Responder para continuar</button></div></div></section>
 
-        <section class="view" id="view-notes" aria-labelledby="notesTitle"><div class="page-heading"><div><div class="eyebrow">ANOTAÇÕES PESSOAIS</div><h1 id="notesTitle">Caderno de estudo</h1><p>Registre observações, dúvidas e aplicações vinculadas a uma referência.</p></div></div><div class="notes-layout"><form class="panel note-editor" id="noteForm"><span class="eyebrow">NOVA ANOTAÇÃO</span><h3>O que você observou?</h3><label>Título<input id="noteTitle" required maxlength="90" placeholder="Ex.: A imagem do pastor" /></label><label>Referência bíblica<input id="noteReference" placeholder="Ex.: Salmo 23:1–4" /></label><label>Categoria<select id="noteCategory"><option>Observação</option><option>Dúvida</option><option>Interpretação</option><option>Aplicação</option><option>Pesquisa futura</option></select></label><label>Anotação<textarea id="noteBody" required rows="6" placeholder="Escreva sua reflexão, pergunta ou resumo..."></textarea></label><button class="button button-primary full-width">Salvar anotação</button><p class="local-only">Salva apenas neste navegador.</p></form><div class="notes-list-area"><div class="notes-list-heading"><div><span class="eyebrow">SEU CADERNO</span><h3 id="notesCount">0 anotações</h3></div><input id="notesFilter" placeholder="Filtrar anotações" aria-label="Filtrar anotações" /></div><div id="notesList" class="notes-list"></div></div></div></section>
+        <section class="view" id="view-notes" aria-labelledby="notesTitle"><div class="page-heading"><div><div class="eyebrow">ANOTAÇÕES PESSOAIS</div><h1 id="notesTitle">Caderno de estudo</h1><p>Registre observações, dúvidas e aplicações vinculadas a uma referência.</p></div></div><div class="notes-layout"><form class="panel note-editor" id="noteForm"><span class="eyebrow">NOVA ANOTAÇÃO</span><h3>O que você observou?</h3><label>Título<input id="noteTitle" required maxlength="90" placeholder="Ex.: A imagem do pastor" /></label><label>Referência bíblica<input id="noteReference" placeholder="Ex.: Salmo 23:1–4" /></label><label>Categoria<select id="noteCategory"><option>Observação</option><option>Dúvida</option><option>Interpretação</option><option>Aplicação</option><option>Oração</option><option>Pesquisa futura</option></select></label><label>Anotação<textarea id="noteBody" required rows="6" placeholder="Escreva sua reflexão, pergunta ou resumo..."></textarea></label><button class="button button-primary full-width">Salvar anotação</button><p class="local-only">Salva apenas neste navegador.</p></form><div class="notes-list-area"><div class="notes-list-heading"><div><span class="eyebrow">SEU CADERNO</span><h3 id="notesCount">0 anotações</h3></div><input id="notesFilter" placeholder="Filtrar anotações" aria-label="Filtrar anotações" /></div><div id="notesList" class="notes-list"></div></div></div></section>
 
         <section class="view" id="view-saved" aria-labelledby="savedTitle"><div class="page-heading"><div><div class="eyebrow">SEU MATERIAL GUARDADO</div><h1 id="savedTitle">Favoritos e marcações</h1><p>Reúna passagens que deseja reler e revisar.</p></div></div><div class="saved-tabs"><button class="saved-tab active" data-saved-tab="favorites">Favoritos <span id="favoriteCount">0</span></button><button class="saved-tab" data-saved-tab="highlights">Destaques <span id="highlightCount">0</span></button></div><div id="savedList" class="saved-list"></div></section>
 
-        <section class="view" id="view-settings" aria-labelledby="settingsTitle"><div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS E DADOS</div><h1 id="settingsTitle">Configurações</h1><p>Controle a aparência e mantenha uma cópia dos seus dados locais.</p></div></div><div class="settings-grid"><article class="panel settings-card"><span class="eyebrow">APARÊNCIA</span><h3>Conforto de leitura</h3><div class="setting-row"><div><b>Tema escuro</b><small>Reduz a luminosidade da interface.</small></div><label class="switch"><input type="checkbox" id="darkModeSetting"><span></span></label></div><div class="setting-row"><div><b>Texto maior</b><small>Aumenta o tamanho do texto do leitor.</small></div><label class="switch"><input type="checkbox" id="largeTextSetting"><span></span></label></div></article><article class="panel settings-card"><span class="eyebrow">SEUS DADOS</span><h3>Backup e privacidade</h3><p>Notas, favoritos e progresso ficam no armazenamento local do navegador. Exporte uma cópia antes de limpar os dados do dispositivo.</p><div class="settings-actions"><button class="button button-primary" id="exportData">Exportar meus dados</button><label class="outline-button import-label">Importar backup<input type="file" id="importData" accept="application/json" hidden /></label></div><button class="danger-text" id="clearData">Apagar dados locais</button></article><article class="panel settings-card wide-card"><span class="eyebrow">SOBRE A PLATAFORMA</span><h3>Bible Study Master Omega ∞</h3><p>Versão 0.1.0 · MVP front-end local. A plataforma ainda não possui contas, sincronização, banco de dados remoto, IA integrada, mapas dinâmicos ou corpus bíblico completo.</p><div class="stack-pills"><span>HTML semântico</span><span>CSS responsivo</span><span>JavaScript modular</span><span>LocalStorage</span></div></article></div></section>
+        <section class="view" id="view-settings" aria-labelledby="settingsTitle"><div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS E DADOS</div><h1 id="settingsTitle">Configurações</h1><p>Controle a aparência e mantenha uma cópia dos seus dados locais.</p></div></div><div class="settings-grid"><article class="panel settings-card"><span class="eyebrow">APARÊNCIA</span><h3>Conforto de leitura</h3><div class="setting-row"><div><b>Tema escuro</b><small>Reduz a luminosidade da interface.</small></div><label class="switch"><input type="checkbox" id="darkModeSetting"><span></span></label></div><div class="setting-row"><div><b>Texto maior</b><small>Aumenta o tamanho do texto do leitor.</small></div><label class="switch"><input type="checkbox" id="largeTextSetting"><span></span></label></div></article><article class="panel settings-card"><span class="eyebrow">SEUS DADOS</span><h3>Backup e privacidade</h3><p>Notas, favoritos e progresso ficam no armazenamento local do navegador. Exporte uma cópia antes de limpar os dados do dispositivo.</p><div class="settings-actions"><button class="button button-primary" id="exportData">Exportar meus dados</button><label class="outline-button import-label">Importar backup<input type="file" id="importData" accept="application/json" hidden /></label></div><button class="danger-text" id="clearData">Apagar dados locais</button></article><article class="panel settings-card wide-card"><span class="eyebrow">SOBRE A PLATAFORMA</span><h3>CONECTADOS — Eternamente conectados com Cristo</h3><p>Versão 0.2.0 · experiência front-end local. A plataforma ainda não possui contas, sincronização em nuvem, assistente de IA integrado, mapas dinâmicos ou corpus bíblico completo.</p><div class="stack-pills"><span>HTML semântico</span><span>CSS responsivo</span><span>JavaScript modular</span><span>Dados locais</span></div></article></div></section>
       </div>
-      <footer class="app-footer"><span>✝ BIBLE STUDY MASTER OMEGA</span><span>FIDELIDADE · CONTEXTO · APRENDIZAGEM</span><span>VERSÃO 0.1.0</span></footer>
+      <footer class="app-footer"><span>† CONECTADOS</span><span>ETERNAMENTE CONECTADOS COM CRISTO</span><span>VERSÃO 0.2.0</span></footer>
     </main>
   </div>
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
   <div class="mobile-scrim" id="mobileScrim"></div>
-  <script type="module" src="src/app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@ function toast(message, type = 'success') {
 function formatCount(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
 
 const viewTitles = {
-  home: 'Início', reader: 'Leitor bíblico', study: 'Estudar passagem', search: 'Pesquisa avançada',
+  home: 'Início', journey: 'Conhecer Jesus', prayer: 'Momento de oração', about: 'Nossa identidade', reader: 'Leitor bíblico', study: 'Estudar passagem', search: 'Pesquisa bíblica',
   characters: 'Personagens', timeline: 'Cronologia', places: 'Lugares bíblicos', dictionary: 'Dicionário',
   theology: 'Teologia', courses: 'Cursos', plan: 'Plano de leitura', quiz: 'Questionários',
   notes: 'Caderno de estudo', saved: 'Favoritos e marcações', settings: 'Configurações'
@@ -45,6 +45,7 @@ function navigate(view) {
   document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
   document.getElementById('currentSection').textContent = viewTitles[view];
   document.getElementById('content').scrollTop = 0;
+  window.scrollTo(0, 0);
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('mobileScrim').classList.remove('visible');
   if (view === 'notes') renderNotes();
@@ -320,7 +321,7 @@ updateGlobalCounters();
 function downloadFile(filename, content, type='application/json') {
   const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-document.getElementById('exportData').addEventListener('click',()=>{downloadFile('bible-study-master-omega-backup.json',JSON.stringify({app:'Bible Study Master Omega',version:'0.1.0',exportedAt:new Date().toISOString(),data:state},null,2));toast('Backup exportado.');});
+document.getElementById('exportData').addEventListener('click',()=>{downloadFile('conectados-backup.json',JSON.stringify({app:'CONECTADOS',version:'0.2.0',exportedAt:new Date().toISOString(),data:state},null,2));toast('Backup exportado.');});
 document.getElementById('importData').addEventListener('change',async e=>{
   const file=e.target.files?.[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.notes)||!Array.isArray(incoming.favorites)||!Array.isArray(incoming.highlights)||!Array.isArray(incoming.completedDays))throw new Error('Formato inválido');
@@ -328,6 +329,62 @@ document.getElementById('importData').addEventListener('change',async e=>{
   }catch{toast('Arquivo de backup inválido ou incompatível.','error');}finally{e.target.value='';}
 });
 document.getElementById('clearData').addEventListener('click',()=>{if(!confirm('Apagar notas, favoritos, destaques e progresso salvos neste navegador? Essa ação não pode ser desfeita.'))return;state={...emptyState};persist();applyAppearance();renderNotes();renderSaved();renderPlan();renderHomeProgress();renderReader();toast('Dados locais apagados.');});
+
+
+// Diário de oração: o registro é armazenado como anotação local, sem envio a servidores.
+const prayerForm = document.getElementById('prayerForm');
+if (prayerForm) {
+  prayerForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const body = document.getElementById('prayerText').value.trim();
+    if (!body) { toast('Escreva uma reflexão ou oração antes de guardar.', 'info'); return; }
+    const id = globalThis.crypto?.randomUUID?.() || String(Date.now());
+    state.notes.unshift({ id, title: 'Meu momento de oração', reference: '', category: 'Oração', body, createdAt: new Date().toISOString() });
+    persist();
+    prayerForm.reset();
+    toast('Seu registro foi guardado no caderno deste dispositivo.');
+  });
+}
+
+// Abertura cinematográfica: exibida na primeira visita e disponível para rever na página de identidade.
+const introScreen = document.getElementById('introScreen');
+const introEnter = document.getElementById('enterExperience');
+const introSkip = document.getElementById('skipIntro');
+let introReturnFocus = null;
+function showIntro(force = false) {
+  if (!introScreen) return;
+  if (!force) {
+    try { if (localStorage.getItem('conectados:introSeen') === 'true') { introScreen.classList.remove('is-visible'); introScreen.setAttribute('aria-hidden', 'true'); document.body.classList.remove('intro-active'); return; } }
+    catch { /* A abertura continua disponível mesmo quando o armazenamento está bloqueado. */ }
+  }
+  introReturnFocus = document.activeElement;
+  introScreen.classList.add('is-visible');
+  document.body.classList.add('intro-active');
+  introScreen.setAttribute('aria-hidden', 'false');
+  introEnter?.focus();
+}
+function closeIntro() {
+  if (!introScreen) return;
+  introScreen.classList.remove('is-visible');
+  introScreen.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('intro-active');
+  try { localStorage.setItem('conectados:introSeen', 'true'); } catch { /* Sem persistência, a pessoa ainda pode entrar normalmente. */ }
+  if (introReturnFocus && typeof introReturnFocus.focus === 'function') introReturnFocus.focus();
+}
+introEnter?.addEventListener('click', () => { closeIntro(); navigate('home'); });
+introSkip?.addEventListener('click', closeIntro);
+introScreen?.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const controls = [introEnter, introSkip].filter(Boolean);
+  const first = controls[0], last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+document.getElementById('replayIntro')?.addEventListener('click', () => showIntro(true));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && introScreen?.classList.contains('is-visible')) closeIntro();
+});
+showIntro();
 
 // Inicialização de elementos que dependem do estado.
 function renderAllDynamic(){updateGlobalCounters();updateHomeVerseButton();renderHomeProgress();}
