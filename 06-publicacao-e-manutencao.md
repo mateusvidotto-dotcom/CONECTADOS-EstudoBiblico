@@ -1,18 +1,12 @@
-# 06 — Publicação e manutenção
-
+# Publicação e manutenção — CONECTADOS 0.3.0
 ## GitHub Pages
-
-Publicar os arquivos na raiz da branch selecionada e habilitar Pages em `Settings → Pages → Deploy from a branch → main → /(root)`. Confirmar a URL publicada e revisar os caminhos relativos.
-
-## Antes de publicar
-
-- Confirmar o domínio final e atualizar `sitemap.xml`.
-- Conferir metadados de compartilhamento e favicon.
-- Testar o site em celulares e computadores.
-- Verificar links externos, licença de textos e atribuições.
-- Explicar o armazenamento local e as limitações da versão.
-- Não habilitar autenticação ou IA sem backend seguro e política de privacidade.
-
-## Manutenção
-
-Manter o conteúdo em `data.js` enquanto o catálogo for pequeno. Ao crescer, migrar para um CMS ou banco de dados com trilha de auditoria editorial, status de revisão, fontes, licenças, datas de atualização e responsável pela revisão.
+O frontend é estático e pode ser publicado na raiz da branch main. O build de GitHub Pages passou após o commit 0.3.
+## Integrações
+- O leitor e a resolução de referências dependem da API pública Midvash e de conexão com a internet.
+- Login e sincronização não ficam ativos apenas por existir o formulário. Exigem supabase-config.js privado ao projeto, projeto Supabase, redirects autorizados e execução de supabase-schema.sql.
+- Não colocar chaves secretas no código do navegador.
+## Antes de publicar atualizações
+- Confirmar o build e o workflow de validação.
+- Conferir as licenças/atribuições das traduções disponibilizadas.
+- Atualizar sitemap.xml quando o endereço público mudar.
+- Testar visual e funcionalmente em diferentes dispositivos.
