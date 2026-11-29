@@ -1,0 +1,64 @@
+name: Validate CONECTADOS frontend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript module syntax
+        run: |
+          node --input-type=module --check < app.js
+          node --input-type=module --check < data.js
+      - name: Validate HTML identifiers and local assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.duplicates = []
+                  self.assets = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  value = a.get("id")
+                  if value:
+                      if value in self.ids:
+                          self.duplicates.append(value)
+                      self.ids.add(value)
+                  for key in ("src", "href"):
+                      ref = a.get(key, "")
+                      if not ref or ref.startswith(("#", "data:", "mailto:", "tel:")):
+                          continue
+                      parsed = urlparse(ref)
+                      if parsed.scheme or parsed.netloc:
+                          continue
+                      path = (Path(".") / parsed.path.split("?", 1)[0]).resolve()
+                      self.assets.append((ref, path.exists()))
+
+          checker = Checker()
+          checker.feed(Path("index.html").read_text(encoding="utf-8"))
+          missing = [ref for ref, exists in checker.assets if not exists]
+          if checker.duplicates:
+              raise SystemExit("Duplicate HTML id values: " + ", ".join(checker.duplicates))
+          if missing:
+              raise SystemExit("Missing local assets: " + ", ".join(missing))
+          print(f"HTML validation OK: {len(checker.ids)} unique IDs; {len(checker.assets)} local assets checked.")
+          PY
