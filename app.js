@@ -104,9 +104,10 @@ const slugAliases = {
   'Mateus':'matthew','Marcos':'mark','Lucas':'luke','João':'john','Atos':'acts','Romanos':'romans','1 Coríntios':'1-corinthians','2 Coríntios':'2-corinthians','Gálatas':'galatians','Efésios':'ephesians','Filipenses':'philippians','Colossenses':'colossians','1 Tessalonicenses':'1-thessalonians','2 Tessalonicenses':'2-thessalonians','1 Timóteo':'1-timothy','2 Timóteo':'2-timothy','Tito':'titus','Filemom':'philemon','Hebreus':'hebrews','Tiago':'james','1 Pedro':'1-peter','2 Pedro':'2-peter','1 João':'1-john','2 João':'2-john','3 João':'3-john','Judas':'jude','Apocalipse':'revelation'
 };
 function normalizeApiBook(item,index){
- const localized=item.localizedNames?.['pt-br']||item.localizedNames?.pt||item.name||item.bookName||books[index]?.name;
+ const localized=typeof item.name==='object'?(item.name['pt-br']||item.name.pt||Object.values(item.name)[0]):(item.name||item.bookName||books[index]?.name);
  const name=books.find(b=>b.name.toLocaleLowerCase('pt-BR')===String(localized).toLocaleLowerCase('pt-BR'))?.name||localized||books[index]?.name;
- return {name,slug:item.slug||item.id||slugAliases[name],testament:item.testament==='new'||item.testament==='NT'?'NT':(item.testament==='old'||item.testament==='AT'?'AT':(index<39?'AT':'NT')),chapters:Number(item.totalChapters||item.chaptersCount||item.chapterCount||item.chapters?.length||0)};
+ const slug=typeof item.slug==='object'?(item.slug['pt-br']||item.slug.pt||Object.values(item.slug)[0]):item.slug;
+ return {name,slug:slug||item.id||slugAliases[name],testament:item.testament==='new'||item.testament==='NT'?'NT':(item.testament==='old'||item.testament==='AT'?'AT':(index<39?'AT':'NT')),chapters:Number(item.chapters||item.totalChapters||item.chaptersCount||item.chapterCount||0)};
 }
 async function apiJson(url){
  const response=await fetch(url,{headers:{Accept:'application/json'}});
@@ -134,7 +135,7 @@ async function loadBookChapters(bookName,preferred=1){
  chapterSelect.innerHTML='<option>…</option>';
  let count=book.chapters;
  try{
-  if(!count){const detail=await apiJson(BIBLE_API+'/books/'+encodeURIComponent(book.slug));const d=detail.data||{};count=Number(d.totalChapters||d.chaptersCount||d.chapterCount||d.chapters?.length||0);book.chapters=count;}
+  if(!count){const detail=await apiJson(BIBLE_API+'/books/'+encodeURIComponent(book.slug));const d=detail.data||{};count=Number(d.chapters||d.totalChapters||d.chaptersCount||d.chapterCount||0);book.chapters=count;}
  }catch{}
  if(!count) count=bookName==='Salmos'?150:(book.testament==='AT'?50:28);
  chapterSelect.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
