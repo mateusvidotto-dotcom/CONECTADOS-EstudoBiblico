@@ -1,7 +1,7 @@
 import { books, sampleChapter, characters, timeline, places, dictionary, theology, courses, readingPlan, quiz } from './data.js';
 
 const STORAGE_KEY = 'bsmo:v1';
-const emptyState = { notes: [], favorites: [], highlights: [], completedDays: [], completedLessons: [], theme: 'light', largeText: false };
+const emptyState = { notes: [], favorites: [], highlights: [], completedDays: [], completedLessons: [], readingHistory: [], searchHistory: [], selectedTranslation: '', compareTranslation: '', theme: 'light', largeText: false };
 let state = loadState();
 let currentVerse = null;
 let savedTab = 'favorites';
@@ -87,108 +87,135 @@ document.getElementById('darkModeSetting').addEventListener('change', e => { sta
 document.getElementById('largeTextSetting').addEventListener('change', e => { state.largeText = e.target.checked; applyAppearance(); persist(); });
 applyAppearance();
 
-// Leitor bíblico completo: capítulos carregados sob demanda de uma fonte aberta.
+// Leitor bíblico: catálogo e traduções dinâmicos, sem inventar metadados ausentes.
 const BIBLE_API = 'https://api.midvash.com/v1';
-const BIBLE_VERSION = 'alm1911';
 const bookSelect = document.getElementById('bookSelect');
 const chapterSelect = document.getElementById('chapterSelect');
-let bibleBooks = [];
-let currentChapterData = null;
-let currentChapterNumber = 23;
-let readerRequest = 0;
-let readerFont = 20;
-let chapterCache = new Map();
+const translationSelect = document.getElementById('translationSelect');
+const compareTranslationSelect = document.getElementById('compareTranslation');
+let bibleBooks = [], bibleVersions = [];
+let bibleVersion = state.selectedTranslation || '';
+let compareVersion = state.compareTranslation || '';
+let currentChapterData = null, currentChapterNumber = 1, readerRequest = 0, readerFont = 20;
+const chapterCache = new Map();
 const slugAliases = {
-  'Gênesis':'genesis','Êxodo':'exodus','Levítico':'leviticus','Números':'numbers','Deuteronômio':'deuteronomy','Josué':'joshua','Juízes':'judges','Rute':'ruth',
-  '1 Samuel':'1-samuel','2 Samuel':'2-samuel','1 Reis':'1-kings','2 Reis':'2-kings','1 Crônicas':'1-chronicles','2 Crônicas':'2-chronicles','Esdras':'ezra','Neemias':'nehemiah','Ester':'esther','Jó':'job','Salmos':'psalms','Provérbios':'proverbs','Eclesiastes':'ecclesiastes','Cânticos':'song-of-solomon','Isaías':'isaiah','Jeremias':'jeremiah','Lamentações':'lamentations','Ezequiel':'ezekiel','Daniel':'daniel','Oseias':'hosea','Joel':'joel','Amós':'amos','Obadias':'obadiah','Jonas':'jonah','Miqueias':'micah','Naum':'nahum','Habacuque':'habakkuk','Sofonias':'zephaniah','Ageu':'haggai','Zacarias':'zechariah','Malaquias':'malachi',
-  'Mateus':'matthew','Marcos':'mark','Lucas':'luke','João':'john','Atos':'acts','Romanos':'romans','1 Coríntios':'1-corinthians','2 Coríntios':'2-corinthians','Gálatas':'galatians','Efésios':'ephesians','Filipenses':'philippians','Colossenses':'colossians','1 Tessalonicenses':'1-thessalonians','2 Tessalonicenses':'2-thessalonians','1 Timóteo':'1-timothy','2 Timóteo':'2-timothy','Tito':'titus','Filemom':'philemon','Hebreus':'hebrews','Tiago':'james','1 Pedro':'1-peter','2 Pedro':'2-peter','1 João':'1-john','2 João':'2-john','3 João':'3-john','Judas':'jude','Apocalipse':'revelation'
+ 'Gênesis':'genesis','Êxodo':'exodus','Levítico':'leviticus','Números':'numbers','Deuteronômio':'deuteronomy','Josué':'joshua','Juízes':'judges','Rute':'ruth','1 Samuel':'1-samuel','2 Samuel':'2-samuel','1 Reis':'1-kings','2 Reis':'2-kings','1 Crônicas':'1-chronicles','2 Crônicas':'2-chronicles','Esdras':'ezra','Neemias':'nehemiah','Ester':'esther','Jó':'job','Salmos':'psalms','Provérbios':'proverbs','Eclesiastes':'ecclesiastes','Cânticos':'song-of-solomon','Isaías':'isaiah','Jeremias':'jeremiah','Lamentações':'lamentations','Ezequiel':'ezekiel','Daniel':'daniel','Oseias':'hosea','Joel':'joel','Amós':'amos','Obadias':'obadiah','Jonas':'jonah','Miqueias':'micah','Naum':'nahum','Habacuque':'habakkuk','Sofonias':'zephaniah','Ageu':'haggai','Zacarias':'zechariah','Malaquias':'malachi',
+ 'Mateus':'matthew','Marcos':'mark','Lucas':'luke','João':'john','Atos':'acts','Romanos':'romans','1 Coríntios':'1-corinthians','2 Coríntios':'2-corinthians','Gálatas':'galatians','Efésios':'ephesians','Filipenses':'philippians','Colossenses':'colossians','1 Tessalonicenses':'1-thessalonians','2 Tessalonicenses':'2-thessalonians','1 Timóteo':'1-timothy','2 Timóteo':'2-timothy','Tito':'titus','Filemom':'philemon','Hebreus':'hebrews','Tiago':'james','1 Pedro':'1-peter','2 Pedro':'2-peter','1 João':'1-john','2 João':'2-john','3 João':'3-john','Judas':'jude','Apocalipse':'revelation'
 };
+async function apiJson(url){
+ const response=await fetch(url,{headers:{Accept:'application/json'}});
+ if(!response.ok)throw new Error('A fonte bíblica respondeu com status '+response.status);
+ return response.json();
+}
 function normalizeApiBook(item,index){
  const localized=typeof item.name==='object'?(item.name['pt-br']||item.name.pt||Object.values(item.name)[0]):(item.name||item.bookName||books[index]?.name);
  const name=books.find(b=>b.name.toLocaleLowerCase('pt-BR')===String(localized).toLocaleLowerCase('pt-BR'))?.name||localized||books[index]?.name;
  const slug=typeof item.slug==='object'?(item.slug['pt-br']||item.slug.pt||Object.values(item.slug)[0]):item.slug;
- return {name,slug:slug||item.id||slugAliases[name],testament:item.testament==='new'||item.testament==='NT'?'NT':(item.testament==='old'||item.testament==='AT'?'AT':(index<39?'AT':'NT')),chapters:Number(item.chapters||item.totalChapters||item.chaptersCount||item.chapterCount||0)};
+ const testament=item.testament==='new'||item.testament==='NT'?'NT':item.testament==='old'||item.testament==='AT'?'AT':index<39?'AT':'NT';
+ return {name,slug:slug||slugAliases[name],testament,chapters:Number(item.chapters||0),id:item.id};
 }
-async function apiJson(url){
- const response=await fetch(url,{headers:{Accept:'application/json'}});
- if(!response.ok) throw new Error('A fonte bíblica respondeu com status '+response.status);
- return response.json();
+function versionLabel(v){return (v.shortName?v.shortName+' · ':'')+v.name;}
+async function loadBibleVersions(){
+ translationSelect.innerHTML='<option value="">Carregando traduções…</option>';
+ compareTranslationSelect.innerHTML='<option value="">Não comparar</option>';
+ const payload=await apiJson(BIBLE_API+'/versions?language=pt-br');
+ const items=payload.data||[];
+ if(!Array.isArray(items)||!items.length)throw new Error('A API não retornou traduções em português.');
+ bibleVersions=items.filter(v=>v.language==='pt-br'||v.language==='pt');
+ if(!bibleVersions.length)bibleVersions=items;
+ const preferred=['alm1911','almeida-livre'];
+ const chosen=bibleVersions.find(v=>v.slug===state.selectedTranslation)||bibleVersions.find(v=>preferred.includes(v.slug))||bibleVersions[0];
+ bibleVersion=chosen.slug;state.selectedTranslation=bibleVersion;
+ const optionHtml=bibleVersions.map(v=>'<option value="'+esc(v.slug)+'">'+esc(versionLabel(v))+'</option>').join('');
+ translationSelect.innerHTML=optionHtml;translationSelect.value=bibleVersion;
+ compareTranslationSelect.innerHTML='<option value="">Não comparar</option>'+optionHtml;
+ compareVersion=bibleVersions.some(v=>v.slug===state.compareTranslation)?state.compareTranslation:'';
+ compareTranslationSelect.value=compareVersion;state.compareTranslation=compareVersion;persist();
 }
 async function loadBookCatalog(){
- bookSelect.innerHTML='<option>Carregando livros…</option>';
- try{
-  const payload=await apiJson(BIBLE_API+'/books');
-  const items=payload.data?.books||payload.data||[];
-  if(!Array.isArray(items)||!items.length) throw new Error('Catálogo indisponível');
-  bibleBooks=items.map(normalizeApiBook).filter(b=>b.name&&b.slug);
- }catch(error){
-  bibleBooks=books.map((b,i)=>({...b,slug:slugAliases[b.name],chapters:0}));
-  toast('Não foi possível carregar o catálogo online. A lista local está disponível; conecte-se para ler os capítulos.','error');
- }
+ bookSelect.innerHTML='<option value="">Carregando livros…</option>';
+ const payload=await apiJson(BIBLE_API+'/books'),items=payload.data||[];
+ if(!Array.isArray(items)||items.length!==66)throw new Error('O catálogo bíblico não retornou os 66 livros esperados.');
+ bibleBooks=items.map(normalizeApiBook).filter(b=>b.name&&b.slug&&Number.isInteger(b.chapters)&&b.chapters>0);
+ if(bibleBooks.length!==66)throw new Error('O catálogo de livros veio incompleto ou sem metadados confiáveis de capítulos.');
  bookSelect.innerHTML='<optgroup label="Antigo Testamento">'+bibleBooks.filter(b=>b.testament==='AT').map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('')+'</optgroup><optgroup label="Novo Testamento">'+bibleBooks.filter(b=>b.testament==='NT').map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('')+'</optgroup>';
- bookSelect.value='Salmos';
- await loadBookChapters('Salmos',23);
+ bookSelect.value='Salmos';await loadBookChapters('Salmos',23);
 }
 async function loadBookChapters(bookName,preferred=1){
  const book=bibleBooks.find(b=>b.name===bookName);
- if(!book)return;
- chapterSelect.innerHTML='<option>…</option>';
- let count=book.chapters;
- try{
-  if(!count){const detail=await apiJson(BIBLE_API+'/books/'+encodeURIComponent(book.slug));const d=detail.data||{};count=Number(d.chapters||d.totalChapters||d.chaptersCount||d.chapterCount||0);book.chapters=count;}
- }catch{}
- if(!count) count=bookName==='Salmos'?150:(book.testament==='AT'?50:28);
- chapterSelect.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
- currentChapterNumber=Math.min(Math.max(1,preferred),count);
- chapterSelect.value=String(currentChapterNumber);
+ if(!book||!book.chapters||book.chapters<1){
+  chapterSelect.innerHTML='<option value="">Capítulos indisponíveis</option>';chapterSelect.disabled=true;
+  document.getElementById('scriptureText').innerHTML='<div class="reader-unavailable"><h3>Metadados do livro indisponíveis</h3><p>Não mostraremos números estimados de capítulos. Atualize o catálogo ou tente mais tarde.</p></div>';
+  document.getElementById('chapterSubtitle').textContent='Estrutura do livro não confirmada';return;
+ }
+ chapterSelect.disabled=false;
+ chapterSelect.innerHTML=Array.from({length:book.chapters},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+ currentChapterNumber=Math.min(Math.max(1,preferred),book.chapters);chapterSelect.value=String(currentChapterNumber);
  await renderReader();
 }
-function currentBook(){return bibleBooks.find(b=>b.name===bookSelect.value)||{name:bookSelect.value,slug:slugAliases[bookSelect.value]};}
+function currentBook(){return bibleBooks.find(b=>b.name===bookSelect.value)||null;}
+async function fetchChapter(version,book,chapter){
+ const key=version+':'+book.slug+':'+chapter;
+ if(chapterCache.has(key))return chapterCache.get(key);
+ const payload=await apiJson(BIBLE_API+'/'+encodeURIComponent(version)+'/'+encodeURIComponent(book.slug)+'/'+chapter);
+ chapterCache.set(key,payload);return payload;
+}
+function verseTextAndNumber(verse,index){
+ return typeof verse==='string'?{number:index+1,text:verse}:{number:Number(verse.verse||verse.number||index+1),text:verse.text||''};
+}
 function renderChapterVerses(data,book,chapter){
- const container=document.getElementById('scriptureText');
- const verses=data.verses||[];
- if(!verses.length){container.innerHTML='<div class="reader-unavailable"><h3>Capítulo não disponível</h3><p>A fonte não retornou versículos para esta referência. Tente novamente mais tarde.</p></div>';return;}
+ const container=document.getElementById('scriptureText'),verses=data.verses||[];
+ if(!verses.length){container.innerHTML='<div class="reader-unavailable"><h3>Capítulo não disponível</h3><p>A fonte não retornou versículos para esta referência.</p></div>';return;}
  container.innerHTML=verses.map((verse,i)=>{
-  const number=typeof verse==='string'?i+1:Number(verse.verse||verse.number||i+1);
-  const text=typeof verse==='string'?verse:(verse.text||'');
-  const ref=book.name+' '+chapter+':'+number;
+  const item=verseTextAndNumber(verse,i),ref=book.name+' '+chapter+':'+item.number;
   const favorite=state.favorites.some(x=>x.ref===ref),highlight=state.highlights.some(x=>x.ref===ref);
-  return '<button class="verse-line '+(currentVerse?.ref===ref?'selected ':'')+(highlight?'has-highlight':'')+'" data-verse="'+number+'" aria-label="Selecionar '+esc(ref)+'"><span class="verse-number">'+number+'</span><span class="verse-content">'+esc(text)+'</span><span class="verse-markers">'+(favorite?'★':'')+(highlight?'✦':'')+'</span></button>';
+  return '<button class="verse-line '+(currentVerse?.ref===ref?'selected ':'')+(highlight?'has-highlight':'')+'" data-verse="'+item.number+'" aria-label="Selecionar '+esc(ref)+'"><span class="verse-number">'+item.number+'</span><span class="verse-content">'+esc(item.text)+'</span><span class="verse-markers">'+(favorite?'★':'')+(highlight?'✦':'')+'</span></button>';
  }).join('');
  container.querySelectorAll('.verse-line').forEach(button=>button.addEventListener('click',()=>selectVerse(Number(button.dataset.verse))));
 }
+function renderComparison(primary,secondary,book,chapter){
+ const panel=document.getElementById('translationComparison');
+ if(!compareVersion||!secondary){panel.hidden=true;panel.innerHTML='';return;}
+ const pVerses=primary.data?.verses||[],sVerses=secondary.data?.verses||[];
+ const rows=Array.from({length:Math.max(pVerses.length,sVerses.length)},(_,i)=>{
+  const a=verseTextAndNumber(pVerses[i]??'',i),b=verseTextAndNumber(sVerses[i]??'',i);
+  return '<article class="compare-row"><div class="compare-verse-number">'+(a.number||b.number)+'</div><div class="compare-text"><span>'+esc(primary.data?.version||bibleVersion)+'</span><p>'+esc(a.text||'Versículo indisponível nesta versão.')+'</p></div><div class="compare-text"><span>'+esc(secondary.data?.version||compareVersion)+'</span><p>'+esc(b.text||'Versículo indisponível nesta versão.')+'</p></div></article>';
+ }).join('');
+ panel.hidden=false;
+ panel.innerHTML='<div class="compare-heading"><div><span class="eyebrow">COMPARAÇÃO DE TRADUÇÕES</span><h3>'+esc(book.name)+' '+chapter+'</h3></div><button class="text-button" id="closeComparison">Fechar comparação ×</button></div>'+rows+'<p class="compare-credit">'+esc(primary.meta?.copyright||'')+' '+esc(secondary.meta?.copyright||'')+'</p>';
+ document.getElementById('closeComparison').addEventListener('click',()=>{compareTranslationSelect.value='';compareVersion='';state.compareTranslation='';persist();panel.hidden=true;});
+}
 async function renderReader(){
  const request=++readerRequest,book=currentBook(),chapter=Number(chapterSelect.value||1);
- currentChapterNumber=chapter; currentVerse=null;updateVerseTools();
+ if(!book||!bibleVersion)return;
+ currentChapterNumber=chapter;currentVerse=null;updateVerseTools();
  document.getElementById('chapterHeading').textContent=book.name+' '+chapter;
  document.getElementById('chapterSubtitle').textContent='Carregando texto bíblico…';
  document.getElementById('scriptureText').innerHTML='<div class="reader-loading" role="status">Carregando capítulo completo…</div>';
  document.getElementById('translationCredit').textContent='Consultando versão e licença…';
- document.getElementById('previousChapter').disabled=chapter<=1;
- document.getElementById('nextChapter').disabled=false;
- const cacheKey=book.slug+':'+chapter+':'+BIBLE_VERSION;
+ document.getElementById('previousChapter').disabled=chapter<=1;document.getElementById('nextChapter').disabled=chapter>=book.chapters;
  try{
-  const payload=chapterCache.get(cacheKey)||await apiJson(BIBLE_API+'/'+BIBLE_VERSION+'/'+encodeURIComponent(book.slug)+'/'+chapter);
+  const [primary,secondary]=await Promise.all([fetchChapter(bibleVersion,book,chapter),compareVersion&&compareVersion!==bibleVersion?fetchChapter(compareVersion,book,chapter).catch(error=>({error})):Promise.resolve(null)]);
   if(request!==readerRequest)return;
-  chapterCache.set(cacheKey,payload);
-  const data=payload.data||payload,meta=payload.meta||{};
+  const data=primary.data||{},meta=primary.meta||{};
+  if(!Array.isArray(data.verses)||!data.verses.length)throw new Error('A resposta não contém a lista de versículos.');
   currentChapterData=data;
-  const actualVersion=data.version||BIBLE_VERSION;
   document.getElementById('chapterHeading').textContent=(data.bookName||book.name)+' '+chapter;
   document.getElementById('chapterSubtitle').textContent=meta.reference||'Leitura bíblica';
   renderChapterVerses(data,book,chapter);
-  document.getElementById('translationCredit').textContent=(meta.copyright||'Almeida 1911 · confirme os metadados da versão na fonte.')+' · Versão: '+actualVersion;
-  const total=Number(data.verseEnd||data.verses?.length||0);
-  document.getElementById('nextChapter').disabled=total===0;
+  const versionMeta=bibleVersions.find(v=>v.slug===(data.version||bibleVersion));
+  document.getElementById('translationCredit').textContent=(meta.copyright||versionMeta?.copyright||'Crédito da tradução não informado pela API.')+' · Versão: '+(data.version||bibleVersion);
+  if(secondary&&!secondary.error)renderComparison(primary,secondary,book,chapter);
+  else if(compareVersion){const panel=document.getElementById('translationComparison');panel.hidden=false;panel.innerHTML='<p class="compare-unavailable">A segunda tradução não está disponível para este capítulo. A leitura principal continua normal.</p>';}
+  else{document.getElementById('translationComparison').hidden=true;document.getElementById('translationComparison').innerHTML='';}
   state.readingHistory=state.readingHistory||[];
   const ref=book.name+' '+chapter;
-  state.readingHistory=[{ref,openedAt:new Date().toISOString()},...state.readingHistory.filter(x=>x.ref!==ref)].slice(0,100);
-  persist();
+  state.readingHistory=[{ref,openedAt:new Date().toISOString(),version:data.version||bibleVersion},...state.readingHistory.filter(x=>x.ref!==ref)].slice(0,100);
+  state.lastRead=ref;persist();
  }catch(error){
-  if(request!==readerRequest)return;
-  currentChapterData=null;
+  if(request!==readerRequest)return;currentChapterData=null;
   document.getElementById('chapterSubtitle').textContent='Não foi possível carregar este capítulo';
-  document.getElementById('scriptureText').innerHTML='<div class="reader-unavailable"><div class="unavailable-symbol">▤</div><h3>Não conseguimos acessar o texto agora.</h3><p>Verifique sua conexão e tente novamente. Nenhum texto foi inventado ou substituído por uma amostra.</p><button class="button button-primary" id="retryChapter">Tentar novamente</button></div>';
+  document.getElementById('scriptureText').innerHTML='<div class="reader-unavailable"><h3>Não conseguimos acessar o texto agora.</h3><p>'+esc(error.message||'Verifique sua conexão e tente novamente.')+' Nenhum texto foi inventado ou substituído por uma amostra.</p><button class="button button-primary" id="retryChapter">Tentar novamente</button></div>';
   document.getElementById('retryChapter').addEventListener('click',renderReader);
   document.getElementById('translationCredit').textContent='Fonte: API Midvash · texto não carregado.';
  }
@@ -196,12 +223,10 @@ async function renderReader(){
 }
 function selectVerse(number){
  const book=currentBook(),verses=currentChapterData?.verses||[];
- const item=verses.find((v,i)=>Number(typeof v==='string'?i+1:(v.verse||v.number||i+1))===number);
+ const item=verses.map(verseTextAndNumber).find(v=>v.number===number);
  if(!item)return;
- const text=typeof item==='string'?item:item.text||'';
- currentVerse={ref:book.name+' '+currentChapterNumber+':'+number,text};
- document.querySelectorAll('.verse-line').forEach(el=>el.classList.toggle('selected',Number(el.dataset.verse)===number));
- updateVerseTools();
+ currentVerse={ref:book.name+' '+currentChapterNumber+':'+number,text:item.text};
+ document.querySelectorAll('.verse-line').forEach(el=>el.classList.toggle('selected',Number(el.dataset.verse)===number));updateVerseTools();
 }
 function updateVerseTools(){
  const enabled=!!currentVerse;
@@ -214,71 +239,92 @@ function updateVerseTools(){
 }
 bookSelect.addEventListener('change',()=>loadBookChapters(bookSelect.value,1));
 chapterSelect.addEventListener('change',renderReader);
-document.getElementById('saveVerse').addEventListener('click',()=>{
- if(!currentVerse)return;const exists=state.favorites.some(x=>x.ref===currentVerse.ref);
- state.favorites=exists?state.favorites.filter(x=>x.ref!==currentVerse.ref):[...state.favorites,{...currentVerse,savedAt:new Date().toISOString()}];
- persist();renderReader();toast(exists?'Favorito removido.':'Passagem salva nos favoritos.');
-});
-document.getElementById('highlightVerse').addEventListener('click',()=>{
- if(!currentVerse)return;const exists=state.highlights.some(x=>x.ref===currentVerse.ref);
- state.highlights=exists?state.highlights.filter(x=>x.ref!==currentVerse.ref):[...state.highlights,{...currentVerse,color:'gold',savedAt:new Date().toISOString()}];
- persist();renderReader();toast(exists?'Destaque removido.':'Passagem destacada.');
-});
-document.getElementById('noteVerse').addEventListener('click',()=>{
- if(!currentVerse)return;document.getElementById('noteReference').value=currentVerse.ref;
- document.getElementById('noteTitle').value='Anotação sobre '+currentVerse.ref;navigate('notes');document.getElementById('noteBody').focus();
-});
-document.getElementById('studyVerse').addEventListener('click',()=>{
- if(!currentVerse)return;document.getElementById('studyReference').value=currentVerse.ref;navigate('study');
-});
+translationSelect.addEventListener('change',()=>{bibleVersion=translationSelect.value;state.selectedTranslation=bibleVersion;chapterCache.clear();persist();renderReader();});
+compareTranslationSelect.addEventListener('change',()=>{compareVersion=compareTranslationSelect.value;state.compareTranslation=compareVersion;persist();renderReader();});
+document.getElementById('saveVerse').addEventListener('click',()=>{if(!currentVerse)return;const exists=state.favorites.some(x=>x.ref===currentVerse.ref);state.favorites=exists?state.favorites.filter(x=>x.ref!==currentVerse.ref):[...state.favorites,{...currentVerse,savedAt:new Date().toISOString()}];persist();renderReader();toast(exists?'Favorito removido.':'Passagem salva nos favoritos.');});
+document.getElementById('highlightVerse').addEventListener('click',()=>{if(!currentVerse)return;const exists=state.highlights.some(x=>x.ref===currentVerse.ref);state.highlights=exists?state.highlights.filter(x=>x.ref!==currentVerse.ref):[...state.highlights,{...currentVerse,color:'gold',savedAt:new Date().toISOString()}];persist();renderReader();toast(exists?'Destaque removido.':'Passagem destacada.');});
+document.getElementById('noteVerse').addEventListener('click',()=>{if(!currentVerse)return;document.getElementById('noteReference').value=currentVerse.ref;document.getElementById('noteTitle').value='Anotação sobre '+currentVerse.ref;navigate('notes');document.getElementById('noteBody').focus();});
+document.getElementById('studyVerse').addEventListener('click',()=>{if(!currentVerse)return;document.getElementById('studyReference').value=currentVerse.ref;navigate('study');});
 document.getElementById('fontDown').addEventListener('click',()=>adjustReaderFont(-1));
 document.getElementById('fontUp').addEventListener('click',()=>adjustReaderFont(1));
 function adjustReaderFont(amount){readerFont=Math.max(16,Math.min(32,readerFont+amount));document.getElementById('scriptureText').style.setProperty('--reader-font',readerFont+'px');}
 document.getElementById('readerFocus').addEventListener('click',()=>document.querySelector('.scripture-panel').classList.toggle('focus-mode'));
-document.getElementById('copyReference').addEventListener('click',async()=>{
- const ref=currentVerse?.ref||bookSelect.value+' '+chapterSelect.value;
- try{await navigator.clipboard.writeText(ref);toast('Referência copiada.');}catch{toast('Não foi possível copiar automaticamente.','error');}
-});
+document.getElementById('copyReference').addEventListener('click',async()=>{const ref=currentVerse?.ref||bookSelect.value+' '+chapterSelect.value;try{await navigator.clipboard.writeText(ref);toast('Referência copiada.');}catch{toast('Não foi possível copiar automaticamente.','error');}});
 document.getElementById('previousChapter').addEventListener('click',()=>{if(Number(chapterSelect.value)>1){chapterSelect.value=String(Number(chapterSelect.value)-1);renderReader();}});
-document.getElementById('nextChapter').addEventListener('click',()=>{const max=chapterSelect.options.length;if(Number(chapterSelect.value)<max){chapterSelect.value=String(Number(chapterSelect.value)+1);renderReader();}else toast('Este é o último capítulo do livro.','info');});
-loadBookCatalog();
-
-// Estudo de passagem
-const studyForm = document.getElementById('studyForm');
-studyForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const value = document.getElementById('studyReference').value.trim().toLowerCase();
-  if (value.includes('salmo 23') || value.includes('salmos 23')) { toast('Estudo do Salmo 23 carregado.'); }
-  else { toast('Este estudo ainda não foi revisado e publicado. Nenhuma interpretação foi gerada automaticamente.', 'error'); }
-});
-document.querySelectorAll('[data-reference]').forEach(btn => btn.addEventListener('click', () => {
-  const ref = btn.dataset.reference;
-  document.getElementById('studyReference').value = ref;
-  toast(`Referência ${ref} selecionada. O estudo específico ainda não foi publicado.`, 'info');
-}));
-
-// Pesquisa
-const searchIndex = [
-  ...characters.map(c => ({type:'Personagem',title:c.name,desc:c.summary,ref:c.refs.join(' · '),view:'characters',keywords:`${c.name} ${c.role} ${c.tags.join(' ')}`})),
-  ...places.map(p => ({type:'Lugar',title:p.name,desc:p.summary,ref:p.refs,view:'places',keywords:`${p.name} ${p.region} ${p.type}`})),
-  ...dictionary.map(d => ({type:'Dicionário',title:d.term,desc:d.definition,ref:d.refs,view:'dictionary',keywords:`${d.term} ${d.category}`})),
-  ...theology.map(t => ({type:'Tema teológico',title:t.name,desc:t.desc,ref:t.refs,view:'theology',keywords:`${t.name} ${t.desc}`})),
-  {type:'Passagem',title:'Salmo 23',desc:'Poema de confiança que apresenta o Senhor como pastor e anfitrião.',ref:'Salmo 23:1–6',view:'reader',keywords:'salmo 23 pastor confiança vale mesa cuidado'},
-  {type:'Passagem relacionada',title:'João 10',desc:'Discurso de Jesus com a imagem do bom pastor.',ref:'João 10:1–18',view:'study',keywords:'joão 10 pastor jesus bom pastor'}
-];
-function performSearch(query) {
-  const q = query.toLocaleLowerCase('pt-BR').trim();
-  const results = q ? searchIndex.filter(item => `${item.title} ${item.desc} ${item.ref} ${item.keywords}`.toLocaleLowerCase('pt-BR').includes(q)) : [];
-  const box = document.getElementById('searchResults');
-  if (!q) { box.innerHTML = '<div class="empty-state"><span>⌕</span><h3>Digite um termo para começar</h3><p>Você pode pesquisar palavras, personagens, locais, temas e referências já cadastradas.</p></div>'; return; }
-  if (!results.length) { box.innerHTML = `<div class="empty-state"><span>∅</span><h3>Nenhum resultado nesta versão</h3><p>Não encontramos “${esc(query)}” no conteúdo local atual. Isso não significa que o termo não exista na Bíblia.</p></div>`; return; }
-  box.innerHTML = `<div class="results-summary">${formatCount(results.length,'resultado encontrado','resultados encontrados')} para “${esc(query)}”</div>` + results.map((r,i) => `<article class="result-card"><div class="result-index">${String(i+1).padStart(2,'0')}</div><div class="result-body"><span class="result-type">${esc(r.type)}</span><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><small>${esc(r.ref)}</small></div><button class="result-open" data-result-view="${esc(r.view)}" aria-label="Abrir ${esc(r.title)}">↗</button></article>`).join('');
-  box.querySelectorAll('[data-result-view]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.resultView)));
+document.getElementById('nextChapter').addEventListener('click',()=>{const max=Number(chapterSelect.options.length);if(Number(chapterSelect.value)<max){chapterSelect.value=String(Number(chapterSelect.value)+1);renderReader();}else toast('Este é o último capítulo do livro.','info');});
+async function initializeBibleReader(){
+ try{await Promise.all([loadBibleVersions(),loadBookCatalog()]);await renderReader();}
+ catch(error){bookSelect.innerHTML='<option value="">Catálogo indisponível</option>';chapterSelect.innerHTML='<option value="">Indisponível</option>';chapterSelect.disabled=true;document.getElementById('scriptureText').innerHTML='<div class="reader-unavailable"><h3>Leitor temporariamente indisponível</h3><p>'+esc(error.message)+' Tente atualizar a página ou retornar mais tarde.</p><button class="button button-primary" id="retryCatalog">Tentar novamente</button></div>';document.getElementById('retryCatalog').addEventListener('click',initializeBibleReader);}
 }
-document.getElementById('globalSearchForm').addEventListener('submit', e => { e.preventDefault(); const q = document.getElementById('globalSearchInput').value; document.getElementById('advancedSearchInput').value = q; navigate('search'); performSearch(q); });
-document.getElementById('advancedSearchForm').addEventListener('submit', e => { e.preventDefault(); performSearch(document.getElementById('advancedSearchInput').value); });
-document.querySelectorAll('[data-search]').forEach(btn => btn.addEventListener('click', () => { const q = btn.dataset.search; document.getElementById('advancedSearchInput').value = q; performSearch(q); }));
+initializeBibleReader();
 
+// Estudo por referência: texto recuperado da API, interpretação apenas quando houver material editorial.
+async function resolveReference(reference,version=bibleVersion){
+ const parsedResponse=await apiJson(BIBLE_API+'/parse?q='+encodeURIComponent(reference)+'&version='+encodeURIComponent(version));
+ const parsed=parsedResponse.data;
+ if(!parsed?.book_slug||!parsed?.chapter)throw new Error('A API não reconheceu esta referência.');
+ const passageResponse=await apiJson(BIBLE_API+'/passages?refs='+encodeURIComponent(reference)+'&version='+encodeURIComponent(version));
+ const passage=(passageResponse.data||[])[0];
+ if(!passage||passage.error)throw new Error('A referência foi reconhecida, mas o texto não está disponível nesta versão.');
+ return {parsed,passage,meta:passageResponse.meta||{}};
+}
+async function openBibleReference(reference){
+ try{
+  const resolved=await resolveReference(reference);
+  const book=bibleBooks.find(b=>b.slug===resolved.parsed.book_slug)||bibleBooks.find(b=>b.id===resolved.parsed.bookId);
+  if(!book)throw new Error('Livro não localizado no catálogo em português.');
+  bookSelect.value=book.name;await loadBookChapters(book.name,resolved.parsed.chapter);navigate('reader');
+  if(resolved.parsed.verse_start)selectVerse(Number(resolved.parsed.verse_start));
+ }catch(error){toast(error.message||'Não foi possível abrir a referência.','error');}
+}
+document.getElementById('studyForm').addEventListener('submit',async e=>{
+ e.preventDefault();const reference=document.getElementById('studyReference').value.trim(),target=document.getElementById('studyReferenceResult');
+ if(!reference)return;target.innerHTML='<div class="reader-loading">Localizando a passagem e consultando o texto…</div>';
+ try{
+  const resolved=await resolveReference(reference),passage=resolved.passage,meta=resolved.meta;
+  const lines=(passage.verses||[]).map((v,i)=>'<p><sup>'+(v.verse||i+1)+'</sup> '+esc(v.text||'')+'</p>').join('');
+  target.innerHTML='<article class="study-reference-panel panel"><span class="eyebrow">TEXTO BÍBLICO · '+esc(passage.version||bibleVersion)+'</span><h2>'+esc(passage.reference||reference)+'</h2><div class="reference-passage-text">'+(lines||esc(passage.text||''))+'</div><small>'+esc(meta.copyright||'Consulte os créditos da versão no leitor.')+'</small><div class="study-prompts"><b>ROTEIRO DE OBSERVAÇÃO</b><p>1. O que o texto afirma explicitamente?</p><p>2. Quem fala, a quem se dirige e qual é o contexto imediato?</p><p>3. Que palavras, repetições, contrastes ou conectivos estruturam a passagem?</p><p>4. O que o texto não afirma necessariamente?</p></div><button class="button button-primary" id="openResolvedReference">Abrir no leitor bíblico</button></article>';
+  document.getElementById('openResolvedReference').addEventListener('click',()=>openBibleReference(reference));
+  if(/salmos?\s+23/i.test(reference))toast('O estudo editorial do Salmo 23 continua disponível abaixo.');else toast('Texto localizado. A análise exegética editorial desta referência ainda não foi publicada.','info');
+ }catch(error){target.innerHTML='<div class="notice-card"><b>Referência não localizada</b><p>'+esc(error.message)+'</p></div>';toast('Não foi possível localizar a referência.','error');}
+});
+document.querySelectorAll('[data-reference]').forEach(btn=>btn.addEventListener('click',()=>{const ref=btn.dataset.reference;document.getElementById('studyReference').value=ref;document.getElementById('studyForm').requestSubmit();}));
+// Pesquisa: conteúdo editorial local e referências bíblicas resolvidas pela API.
+const searchIndex = [
+ ...characters.map(c=>({type:'Personagem',title:c.name,desc:c.summary,ref:c.refs.join(' · '),view:'characters',keywords:c.name+' '+c.role+' '+c.tags.join(' ')})),
+ ...places.map(p=>({type:'Lugar',title:p.name,desc:p.summary,ref:p.refs,view:'places',keywords:p.name+' '+p.region+' '+p.type})),
+ ...dictionary.map(d=>({type:'Dicionário',title:d.term,desc:d.definition,ref:d.refs,view:'dictionary',keywords:d.term+' '+d.category})),
+ ...theology.map(t=>({type:'Tema teológico',title:t.name,desc:t.desc,ref:t.refs,view:'theology',keywords:t.name+' '+t.desc})),
+ {type:'Passagem',title:'Salmo 23',desc:'Poema de confiança que apresenta o Senhor como pastor e anfitrião.',ref:'Salmo 23:1–6',view:'reader',keywords:'salmo 23 pastor confiança vale mesa cuidado'},
+ {type:'Passagem relacionada',title:'João 10',desc:'Discurso de Jesus com a imagem do bom pastor.',ref:'João 10:1–18',view:'study',keywords:'joão 10 pastor jesus bom pastor'}
+];
+function addSearchHistory(query){
+ if(!query.trim())return;state.searchHistory=state.searchHistory||[];
+ state.searchHistory=[query,...state.searchHistory.filter(x=>x!==query)].slice(0,8);persist();
+ const history=document.getElementById('searchHistory');
+ if(history)history.innerHTML='<span>BUSCAS RECENTES</span>'+state.searchHistory.map(x=>'<button type="button" data-search-history="'+esc(x)+'">'+esc(x)+'</button>').join('');
+ history?.querySelectorAll('[data-search-history]').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('advancedSearchInput').value=btn.dataset.searchHistory;performSearch(btn.dataset.searchHistory);}));
+}
+async function performSearch(query){
+ const q=query.toLocaleLowerCase('pt-BR').trim(),box=document.getElementById('searchResults');
+ if(!q){box.innerHTML='<div class="empty-state"><h3>Digite um termo para começar</h3><p>Pesquise temas e registros editoriais; referências exatas são resolvidas pela API bíblica.</p></div>';return;}
+ addSearchHistory(query);
+ const results=searchIndex.filter(item=>(item.title+' '+item.desc+' '+item.ref+' '+item.keywords).toLocaleLowerCase('pt-BR').includes(q));
+ box.innerHTML='<div class="reader-loading">Pesquisando no catálogo local e verificando se a entrada é uma referência bíblica…</div>';
+ let referenceResult='';
+ try{
+  const resolved=await resolveReference(query);
+  referenceResult='<article class="result-card reference-result"><div class="result-index">†</div><div class="result-body"><span class="result-type">REFERÊNCIA BÍBLICA</span><h3>'+esc(resolved.passage.reference||query)+'</h3><p>'+esc(resolved.passage.text||'Passagem localizada na API bíblica.')+'</p><small>'+esc(resolved.passage.version||bibleVersion)+' · '+esc(resolved.meta.copyright||'crédito disponível no leitor')+'</small></div><button class="result-open" id="openSearchReference">↗</button></article>';
+ }catch{}
+ const localHtml=results.length?'<div class="results-summary">Conteúdo editorial: '+formatCount(results.length,'resultado','resultados')+'</div>'+results.map((r,i)=>'<article class="result-card"><div class="result-index">'+String(i+1).padStart(2,'0')+'</div><div class="result-body"><span class="result-type">'+esc(r.type)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p><small>'+esc(r.ref)+'</small></div><button class="result-open" data-result-view="'+esc(r.view)+'" data-result-ref="'+esc(r.ref)+'" aria-label="Abrir '+esc(r.title)+'">↗</button></article>').join(''):'';
+ box.innerHTML=(referenceResult?'<div class="results-summary">Referência bíblica encontrada</div>'+referenceResult:'')+localHtml||'<div class="empty-state"><h3>Nenhum resultado no catálogo editorial</h3><p>Esta versão ainda não possui busca textual de toda a Bíblia. Tente uma referência exata, como “João 3:16”, ou pesquise temas cadastrados.</p></div>';
+ document.getElementById('openSearchReference')?.addEventListener('click',()=>openBibleReference(query));
+ box.querySelectorAll('[data-result-view]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.resultView==='reader'&&btn.dataset.resultRef)openBibleReference(btn.dataset.resultRef);else navigate(btn.dataset.resultView);}));
+}
+document.getElementById('globalSearchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('globalSearchInput').value;document.getElementById('advancedSearchInput').value=q;navigate('search');performSearch(q);});
+document.getElementById('advancedSearchForm').addEventListener('submit',e=>{e.preventDefault();performSearch(document.getElementById('advancedSearchInput').value);});
+document.querySelectorAll('[data-search]').forEach(btn=>btn.addEventListener('click',()=>{const q=btn.dataset.search;document.getElementById('advancedSearchInput').value=q;performSearch(q);}));
+if(state.searchHistory?.length){const history=document.getElementById('searchHistory');history.innerHTML='<span>BUSCAS RECENTES</span>'+state.searchHistory.map(x=>'<button type="button" data-search-history="'+esc(x)+'">'+esc(x)+'</button>').join('');history.querySelectorAll('[data-search-history]').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('advancedSearchInput').value=btn.dataset.searchHistory;performSearch(btn.dataset.searchHistory);}));}
 // Biblioteca: personagens, cronologia, lugares, dicionário e teologia
 function renderCharacters() {
   document.getElementById('characterGrid').innerHTML = characters.map((c,i) => `<article class="character-card panel"><div class="character-avatar avatar-${i}">${c.name.slice(0,1)}</div><div class="character-info"><span class="eyebrow">${esc(c.period)}</span><h3>${esc(c.name)}</h3><p class="character-role">${esc(c.role)}</p><p>${esc(c.summary)}</p><div class="tag-row">${c.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div><div class="character-refs"><b>REFERÊNCIAS</b>${c.refs.map(ref=>`<span>${esc(ref)}</span>`).join('')}</div><button class="text-button character-question" data-question="${esc(c.question)}">Questão para aprofundar <span>→</span></button></div></article>`).join('');
@@ -401,11 +447,11 @@ updateGlobalCounters();
 function downloadFile(filename, content, type='application/json') {
   const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-document.getElementById('exportData').addEventListener('click',()=>{downloadFile('conectados-backup.json',JSON.stringify({app:'CONECTADOS',version:'0.2.0',exportedAt:new Date().toISOString(),data:state},null,2));toast('Backup exportado.');});
+document.getElementById('exportData').addEventListener('click',()=>{downloadFile('conectados-backup.json',JSON.stringify({app:'CONECTADOS',version:'0.3.0',exportedAt:new Date().toISOString(),data:state},null,2));toast('Backup exportado.');});
 document.getElementById('importData').addEventListener('change',async e=>{
   const file=e.target.files?.[0];if(!file)return;
-  try{const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.notes)||!Array.isArray(incoming.favorites)||!Array.isArray(incoming.highlights)||!Array.isArray(incoming.completedDays))throw new Error('Formato inválido');
-    state={...emptyState,...incoming};persist();applyAppearance();renderNotes();renderPlan();renderHomeProgress();renderReader();toast('Backup importado.');
+  try{if(file.size>2*1024*1024)throw new Error('Arquivo muito grande');const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;const arrays=['notes','favorites','highlights','completedDays','completedLessons','readingHistory','searchHistory'];if(!incoming||typeof incoming!=='object'||arrays.some(key=>incoming[key]!==undefined&&!Array.isArray(incoming[key])))throw new Error('Formato inválido');for(const key of ['notes','favorites','highlights'])if((incoming[key]||[]).length>10000)throw new Error('Limite de registros excedido');if((incoming.notes||[]).some(n=>typeof n!=='object'||typeof n.body!=='string'||n.body.length>20000))throw new Error('Anotação inválida');
+    state={...emptyState,...incoming};persist();applyAppearance();renderNotes();renderSaved();renderPlan();renderHomeProgress();renderCourses();renderReader();toast('Backup importado e validado.');
   }catch{toast('Arquivo de backup inválido ou incompatível.','error');}finally{e.target.value='';}
 });
 document.getElementById('clearData').addEventListener('click',()=>{if(!confirm('Apagar notas, favoritos, destaques e progresso salvos neste navegador? Essa ação não pode ser desfeita.'))return;state={...emptyState};persist();applyAppearance();renderNotes();renderSaved();renderPlan();renderHomeProgress();renderReader();toast('Dados locais apagados.');});

@@ -1,9 +1,8 @@
-# Arquitetura técnica — CONECTADOS 1.0
-- Frontend estático: HTML semântico, CSS e JavaScript ES Modules.
-- Leitor: API Midvash v1, versão Almeida 1911, catálogo de livros, capítulos e versículos sob demanda.
-- Cache em memória por capítulo; não cria corpus local nem distribui cópia offline.
-- Persistência local: localStorage para uso sem conta.
-- Conta opcional: Supabase Auth por magic link; Postgres JSONB com Row Level Security por user_id.
-- Segredos: apenas URL e publishable key no browser; nunca service_role/secret.
-- Conteúdo editorial: data.js permanece como material introdutório e não deve ser tratado como enciclopédia acadêmica revisada.
-- Limite: sincronização só funciona depois da configuração do projeto Supabase e aplicação do SQL schema.
+# Arquitetura técnica — CONECTADOS 0.3
+- Frontend: HTML semântico, CSS responsivo e JavaScript ES Modules.
+- Marca: WebP otimizado na interface; PNG original preservado como arquivo-fonte.
+- Leitor: Midvash API v1; lista dinâmica de traduções e catálogo de livros; capítulos sob demanda; comparador de duas traduções.
+- Pesquisa: busca local no catálogo editorial + parse e resolução de referências via /v1/parse e /v1/passages. A API consultada não oferece busca textual full-text global.
+- Dados pessoais: localStorage sem criptografia. Supabase Auth + Postgres JSONB/RLS é opcional e requer configuração do projeto do proprietário.
+- Conteúdo didático: Salmo 23 possui análise editorial aprofundada; outras referências oferecem texto e roteiro de observação, não exegese automaticamente gerada.
+- Limitações: sem corpus offline, sem indexação textual total, sem mapas interativos ou CMS.

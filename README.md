@@ -1,27 +1,33 @@
 # CONECTADOS — Eternamente conectados com Cristo
-**Versão 1.0.0 · Leitor bíblico online e espaço pessoal**
+**Versão 0.3.0 · consolidação do leitor e pesquisa por referência**
 O CONECTADOS é um espaço aberto a qualquer pessoa que deseja conhecer Jesus Cristo, ler as Escrituras e crescer na fé.
-## Recursos
-- Abertura cinematográfica e identidade visual oficial.
-- Logotipo otimizado e original aplicado em todas as posições de marca (raiz do projeto).
-- Leitor de capítulos completos sob demanda pela API Midvash, com crédito/licença exibidos junto ao texto.
-- Índice de livros, seleção de capítulos, anterior/próximo, seleção de versículos.
-- Favoritos, destaques, anotações por referência e histórico de capítulos.
-- Cursos, plano de leitura, diário de oração, personagens, cronologia, lugares e dicionário introdutório.
-- Backup local JSON e preferências de acessibilidade.
-- Integração opcional com Supabase Auth por link mágico e sincronização de dados por conta.
-## Bíblia e licença
-O leitor usa a versão **Almeida 1911** (slug API `alm1911`) por meio da API Midvash. O catálogo da API informa versão, livros e metadados de licença; o leitor exibe `meta.copyright` junto ao texto. Fonte: https://api.midvash.com/docs. A versão completa depende da disponibilidade da API e de conexão com a internet; esta aplicação não inclui uma cópia offline integral.
-## Conta e sincronização
-A interface de login está pronta, mas **só fica ativa após configuração do Supabase**:
-1. Crie um projeto Supabase e configure Authentication → URL Configuration com a URL publicada.
-2. Copie `supabase-config.example.js` para `supabase-config.js` e preencha URL e chave pública (publishable/anon).
-3. Execute `supabase-schema.sql` no SQL Editor do Supabase.
-4. Habilite confirmação por e-mail e ajuste o template Magic Link.
-5. Configure redirects permitidos para o domínio do site.
-Nunca use uma chave secreta/service_role no frontend. O banco usa RLS para cada pessoa acessar somente sua própria linha. A documentação oficial: https://supabase.com/docs/guides/auth/auth-email-passwordless e https://supabase.com/docs/guides/security/row-level-security.
-Sem Supabase configurado, notas, favoritos, destaques e progresso continuam apenas no navegador e podem ser exportados em Configurações.
-## Rodar localmente
-Use `python -m http.server 8000` e abra `http://localhost:8000`.
-## Publicar
-Envie os arquivos para a raiz da branch main do repositório e habilite GitHub Pages em Settings → Pages → main → /(root).
+## Melhorias desta versão
+- Marca utiliza o WebP otimizado (aprox. 51 KB) em todas as posições; o PNG original permanece arquivado.
+- Leitor consulta dinamicamente o catálogo de livros e traduções em português pela API Midvash.
+- Seleção de tradução e comparação lado a lado entre duas versões disponíveis.
+- Capítulos usam o número real informado pelo catálogo; sem metadados confiáveis, o leitor informa indisponibilidade em vez de inventar números.
+- Seleção de versículos, favoritos, destaques, anotações por referência e histórico de capítulos.
+- Pesquisa temática no catálogo editorial e resolução de referências bíblicas pela rota /v1/parse + /v1/passages.
+- Estudo por referência recupera o texto bíblico e oferece roteiro de observação, sem apresentar o roteiro como exegese revisada.
+- Backup JSON com limite de tamanho e validação estrutural reforçada.
+- Mantidos abertura cinematográfica, páginas de conhecer Jesus e oração, biblioteca, cursos introdutórios, cronologia, personagens e dicionário.
+## Fonte bíblica e licenças
+A aplicação usa a API Midvash (https://api.midvash.com/docs). A lista de traduções vem de /v1/versions?language=pt-br; o catálogo de livros vem de /v1/books. Capítulos, referências e intervalos vêm das rotas documentadas. Todo texto bíblico deve exibir meta.copyright junto ao texto. Versões com direitos reservados não são distribuídas pela API; quando aliases são resolvidos, conferir data.version.
+A API exige conexão com a internet. Não há corpus integral armazenado localmente nem modo offline completo.
+## Limites conhecidos
+- Não há endpoint de busca textual livre em todos os versículos na API utilizada. A pesquisa temática consulta o catálogo editorial local; referências exatas são resolvidas pela API.
+- Somente o estudo do Salmo 23 possui análise editorial aprofundada nesta interface. Outras referências recuperam o texto e um roteiro de observação; não são apresentadas como exegese pronta.
+- Cursos e trilhas são introdutórios e ainda precisam de aulas completas, exercícios por lição, avaliação de aprendizagem e revisão editorial.
+- Personagens, lugares, cronologia e dicionário são amostras didáticas, não enciclopédias acadêmicas completas.
+- Mapas interativos, offline integral, login sincronizado e IA bíblica baseada em fontes continuam pendentes ou dependem de configuração externa.
+## Dados pessoais
+Favoritos, destaques, notas, histórico e progresso permanecem no localStorage enquanto o Supabase não estiver configurado. Esse armazenamento não é criptografado pelo aplicativo. Use apenas em dispositivos confiáveis e exporte um backup. Login e sincronização só funcionam após configurar Supabase e executar supabase-schema.sql.
+## Supabase
+1. Crie um projeto Supabase.
+2. Copie supabase-config.example.js para supabase-config.js e preencha URL e chave pública (publishable/anon).
+3. Execute supabase-schema.sql no SQL Editor.
+4. Configure confirmação e redirect URLs para o domínio publicado.
+5. Nunca coloque service_role ou chave secreta no frontend.
+Documentação: https://supabase.com/docs/guides/auth/auth-email-passwordless e https://supabase.com/docs/guides/security/row-level-security.
+## Publicação
+Envie os arquivos para a raiz da branch main e configure GitHub Pages em Settings → Pages → main → /(root).
