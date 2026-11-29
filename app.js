@@ -122,14 +122,14 @@ async function loadBibleVersions(){
  const items=payload.data||[];
  if(!Array.isArray(items)||!items.length)throw new Error('A API não retornou traduções em português.');
  bibleVersions=items.filter(v=>v.language==='pt-br'||v.language==='pt');
- if(!bibleVersions.length)bibleVersions=items;
+ if(!bibleVersions.length)throw new Error('A API não disponibilizou traduções em português nesta consulta.');
  const preferred=['alm1911','almeida-livre'];
  const chosen=bibleVersions.find(v=>v.slug===state.selectedTranslation)||bibleVersions.find(v=>preferred.includes(v.slug))||bibleVersions[0];
  bibleVersion=chosen.slug;state.selectedTranslation=bibleVersion;
  const optionHtml=bibleVersions.map(v=>'<option value="'+esc(v.slug)+'">'+esc(versionLabel(v))+'</option>').join('');
  translationSelect.innerHTML=optionHtml;translationSelect.value=bibleVersion;
  compareTranslationSelect.innerHTML='<option value="">Não comparar</option>'+optionHtml;
- compareVersion=bibleVersions.some(v=>v.slug===state.compareTranslation)?state.compareTranslation:'';
+ compareVersion=bibleVersions.some(v=>v.slug===state.compareTranslation)&&state.compareTranslation!==bibleVersion?state.compareTranslation:'';
  compareTranslationSelect.value=compareVersion;state.compareTranslation=compareVersion;persist();
 }
 async function loadBookCatalog(){
@@ -239,8 +239,8 @@ function updateVerseTools(){
 }
 bookSelect.addEventListener('change',()=>loadBookChapters(bookSelect.value,1));
 chapterSelect.addEventListener('change',renderReader);
-translationSelect.addEventListener('change',()=>{bibleVersion=translationSelect.value;state.selectedTranslation=bibleVersion;chapterCache.clear();persist();renderReader();});
-compareTranslationSelect.addEventListener('change',()=>{compareVersion=compareTranslationSelect.value;state.compareTranslation=compareVersion;persist();renderReader();});
+translationSelect.addEventListener('change',()=>{bibleVersion=translationSelect.value;state.selectedTranslation=bibleVersion;if(compareVersion===bibleVersion){compareVersion='';compareTranslationSelect.value='';state.compareTranslation='';}chapterCache.clear();persist();renderReader();});
+compareTranslationSelect.addEventListener('change',()=>{compareVersion=compareTranslationSelect.value;if(compareVersion===bibleVersion){compareVersion='';compareTranslationSelect.value='';toast('Escolha uma tradução diferente para comparar.','info');}state.compareTranslation=compareVersion;persist();renderReader();});
 document.getElementById('saveVerse').addEventListener('click',()=>{if(!currentVerse)return;const exists=state.favorites.some(x=>x.ref===currentVerse.ref);state.favorites=exists?state.favorites.filter(x=>x.ref!==currentVerse.ref):[...state.favorites,{...currentVerse,savedAt:new Date().toISOString()}];persist();renderReader();toast(exists?'Favorito removido.':'Passagem salva nos favoritos.');});
 document.getElementById('highlightVerse').addEventListener('click',()=>{if(!currentVerse)return;const exists=state.highlights.some(x=>x.ref===currentVerse.ref);state.highlights=exists?state.highlights.filter(x=>x.ref!==currentVerse.ref):[...state.highlights,{...currentVerse,color:'gold',savedAt:new Date().toISOString()}];persist();renderReader();toast(exists?'Destaque removido.':'Passagem destacada.');});
 document.getElementById('noteVerse').addEventListener('click',()=>{if(!currentVerse)return;document.getElementById('noteReference').value=currentVerse.ref;document.getElementById('noteTitle').value='Anotação sobre '+currentVerse.ref;navigate('notes');document.getElementById('noteBody').focus();});
