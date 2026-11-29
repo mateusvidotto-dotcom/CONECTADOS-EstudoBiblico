@@ -314,3 +314,26 @@ body.dark-theme .meaning-cross-card{background:#101a23}
   .intro-light-one,.intro-logo-frame,.intro-overline,.intro-center h1,.intro-description,.intro-actions{animation:none!important}
   .cinematic-intro{transition:none}
 }
+
+/* v1.0 — estados do leitor online e conta */
+.reader-loading{padding:3rem 1rem;text-align:center;color:var(--muted);font-size:1rem}
+.verse-line{width:100%;text-align:left;border:0;background:transparent;color:inherit;display:flex;gap:.8rem;align-items:flex-start;padding:.55rem .7rem;border-radius:.65rem;cursor:pointer;line-height:1.75}
+.verse-line:hover,.verse-line.selected{background:rgba(190,155,91,.12)}
+.verse-line.has-highlight .verse-content{background:rgba(220,183,105,.22);border-radius:.25rem}
+.verse-number{min-width:1.6rem;color:var(--accent);font-size:.78rem;padding-top:.15rem}
+.verse-content{font-size:var(--reader-font,20px);flex:1}
+.verse-markers{color:var(--accent);min-width:1.3rem}
+.account-sidebar-button{display:flex;align-items:center;gap:.65rem;width:100%;border:1px solid var(--line);border-radius:.7rem;background:transparent;color:inherit;padding:.7rem .8rem;margin:.6rem 0;cursor:pointer;text-align:left}
+.account-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}
+.account-modal.visible{display:flex}
+.account-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.account-dialog{position:relative;width:min(100%,440px);padding:2rem;z-index:1}
+.account-dialog h2{font-size:1.8rem;margin:.6rem 0}
+.account-dialog p{color:var(--muted);line-height:1.6}
+.account-dialog form{display:grid;gap:.65rem;margin:1.2rem 0}
+.account-dialog input{width:100%;padding:.85rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:inherit}
+.account-close{position:absolute;right:1rem;top:.7rem;border:0;background:transparent;font-size:1.7rem;color:inherit;cursor:pointer}
+.account-dialog small{display:block;margin-top:1rem;color:var(--muted);line-height:1.5}
+.account-feedback{font-size:.9rem}
+.account-user{padding:1rem;background:var(--surface);border-radius:.7rem;margin:1rem 0}
+@media(prefers-reduced-motion:reduce){.account-modal *{transition:none!important;animation:none!important}}

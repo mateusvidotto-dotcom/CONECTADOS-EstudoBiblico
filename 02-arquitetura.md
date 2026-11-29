@@ -1,25 +1,9 @@
-# 02 — Arquitetura técnica
-
-## Arquitetura da versão 0.2.0
-
-Aplicação estática baseada em HTML semântico, CSS e JavaScript ES Modules. Não requer build, pacote ou API para executar.
-
-- `index.html`: shell, abertura, navegação e estrutura das páginas.
-- `styles.css`: identidade visual, responsividade, estados e acessibilidade.
-- `app.js`: navegação, leitura, pesquisa local, notas, progresso, favoritos e preferências.
-- `data.js`: conteúdo editorial de demonstração.
-- `assets/`: logotipo original fornecido e versão WebP otimizada.
-
-A chave local `bsmo:v1` foi mantida para preservar compatibilidade com dados já salvos pelo MVP anterior no mesmo navegador.
-
-## Evolução indicada
-
-Quando forem necessários perfis, sincronização e gestão editorial, migrar gradualmente para uma aplicação com TypeScript e backend. Uma opção é Next.js com PostgreSQL e autenticação gerenciada por serviço como Supabase. A escolha final deve considerar custo, manutenção, política de privacidade, controle de acesso e possibilidade de exportação dos dados.
-
-## Dados pessoais
-
-Na versão atual, notas, orações, favoritos, destaques e progresso ficam no `localStorage`. Não há transmissão para servidores. Para uma versão com contas, implementar autorização por usuário, regras de acesso em todas as tabelas, exclusão de dados, backups, proteção contra abuso e política de privacidade antes da publicação.
-
-## Segurança
-
-Não colocar chaves privadas no frontend. Não adicionar integração com IA usando segredos no navegador. Não registrar conteúdo pessoal sem informar finalidade, retenção, fornecedor e controles de exclusão.
+# Arquitetura técnica — CONECTADOS 1.0
+- Frontend estático: HTML semântico, CSS e JavaScript ES Modules.
+- Leitor: API Midvash v1, versão Almeida 1911, catálogo de livros, capítulos e versículos sob demanda.
+- Cache em memória por capítulo; não cria corpus local nem distribui cópia offline.
+- Persistência local: localStorage para uso sem conta.
+- Conta opcional: Supabase Auth por magic link; Postgres JSONB com Row Level Security por user_id.
+- Segredos: apenas URL e publishable key no browser; nunca service_role/secret.
+- Conteúdo editorial: data.js permanece como material introdutório e não deve ser tratado como enciclopédia acadêmica revisada.
+- Limite: sincronização só funciona depois da configuração do projeto Supabase e aplicação do SQL schema.
