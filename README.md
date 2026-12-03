@@ -1,33 +1,61 @@
-# CONECTADOS — Eternamente conectados com Cristo
-**Versão 0.3.0 · consolidação do leitor e pesquisa por referência**
-O CONECTADOS é um espaço aberto a qualquer pessoa que deseja conhecer Jesus Cristo, ler as Escrituras e crescer na fé.
-## Melhorias desta versão
-- Marca utiliza o WebP otimizado (aprox. 51 KB) em todas as posições; o PNG original permanece arquivado.
-- Leitor consulta dinamicamente o catálogo de livros e traduções em português pela API Midvash.
-- Seleção de tradução e comparação lado a lado entre duas versões disponíveis.
-- Capítulos usam o número real informado pelo catálogo; sem metadados confiáveis, o leitor informa indisponibilidade em vez de inventar números.
-- Seleção de versículos, favoritos, destaques, anotações por referência e histórico de capítulos.
-- Pesquisa temática no catálogo editorial e resolução de referências bíblicas pela rota /v1/parse + /v1/passages.
-- Estudo por referência recupera o texto bíblico e oferece roteiro de observação, sem apresentar o roteiro como exegese revisada.
-- Backup JSON com limite de tamanho e validação estrutural reforçada.
-- Mantidos abertura cinematográfica, páginas de conhecer Jesus e oração, biblioteca, cursos introdutórios, cronologia, personagens e dicionário.
-## Fonte bíblica e licenças
-A aplicação usa a API Midvash (https://api.midvash.com/docs). A lista de traduções vem de /v1/versions?language=pt-br; o catálogo de livros vem de /v1/books. Capítulos, referências e intervalos vêm das rotas documentadas. Todo texto bíblico deve exibir meta.copyright junto ao texto. Versões com direitos reservados não são distribuídas pela API; quando aliases são resolvidos, conferir data.version.
-A API exige conexão com a internet. Não há corpus integral armazenado localmente nem modo offline completo.
-## Limites conhecidos
-- Não há endpoint de busca textual livre em todos os versículos na API utilizada. A pesquisa temática consulta o catálogo editorial local; referências exatas são resolvidas pela API.
-- Somente o estudo do Salmo 23 possui análise editorial aprofundada nesta interface. Outras referências recuperam o texto e um roteiro de observação; não são apresentadas como exegese pronta.
-- Cursos e trilhas são introdutórios e ainda precisam de aulas completas, exercícios por lição, avaliação de aprendizagem e revisão editorial.
-- Personagens, lugares, cronologia e dicionário são amostras didáticas, não enciclopédias acadêmicas completas.
-- Mapas interativos, offline integral, login sincronizado e IA bíblica baseada em fontes continuam pendentes ou dependem de configuração externa.
-## Dados pessoais
-Favoritos, destaques, notas, histórico e progresso permanecem no localStorage enquanto o Supabase não estiver configurado. Esse armazenamento não é criptografado pelo aplicativo. Use apenas em dispositivos confiáveis e exporte um backup. Login e sincronização só funcionam após configurar Supabase e executar supabase-schema.sql.
-## Supabase
-1. Crie um projeto Supabase.
-2. Copie supabase-config.example.js para supabase-config.js e preencha URL e chave pública (publishable/anon).
-3. Execute supabase-schema.sql no SQL Editor.
-4. Configure confirmação e redirect URLs para o domínio publicado.
-5. Nunca coloque service_role ou chave secreta no frontend.
-Documentação: https://supabase.com/docs/guides/auth/auth-email-passwordless e https://supabase.com/docs/guides/security/row-level-security.
-## Publicação
-Envie os arquivos para a raiz da branch main e configure GitHub Pages em Settings → Pages → main → /(root).
+# CONECTADOS OMEGA — pacote de evolução local
+
+**Pacote:** 1.0.0-pilot  
+**Projeto-base:** CONECTADOS — Eternamente conectados com Cristo  
+**Compatibilidade pretendida:** versão 0.3.0 do repositório `CONECTADOS-EstudoBiblico`, branch `main`  
+**Publicação:** GitHub Pages, site estático  
+
+Este pacote amplia o projeto existente sem substituir sua identidade, seu logotipo, a API bíblica ou a estrutura central do aplicativo. A instalação é local: o instalador prepara uma cópia do repositório no computador do responsável. **Nenhum arquivo é enviado ao GitHub e nenhuma publicação é realizada.**
+
+## O que está incluído
+
+- `omega.js`: módulo independente da Escola CONECTADOS, com oito aulas-piloto em quatro níveis. Cada aula inclui objetivos, explicação em blocos, referências para leitura, exercício de investigação, aplicação, revisão, bibliografia e três questões formativas.
+- `omega.css`: interface editorial responsiva, alinhada à identidade escura/marinho, marfim e dourado do projeto.
+- `sw.js`: cache do shell estático para reduzir a dependência de conexão ao abrir a interface. Não armazena a API bíblica, autenticação, dados pessoais ou respostas privadas.
+- `scripts/instalar_omega.py`: instalador local, conservador e idempotente. Acrescenta as referências aos módulos no HTML e aplica correções específicas ao `app.js`.
+- `scripts/validar_omega.py`: valida sintaxe JavaScript, identificadores HTML únicos e referências locais de assets.
+- `tests/test_instalador.py`: testes automatizados do instalador, da idempotência e da sintaxe do patch aplicado a um fixture.
+- `CHANGELOG_CONECTADOS.md`, `INSTALACAO_CONECTADOS.md` e `RELATORIO_AUDITORIA_FINAL.md`.
+
+## Melhorias aplicadas pelo instalador
+
+1. **Escola CONECTADOS:** acrescenta uma seção independente ao menu, com oito aulas que realmente apresentam conteúdo e avaliação — não apenas uma lista de tópicos.
+2. **Cursos antigos:** a tela antiga passa a ser identificada como catálogo introdutório de tópicos; as marcações antigas continuam armazenadas e são mostradas como registros manuais, sem serem confundidas com avaliação. Um atalho abre a Escola.
+3. **Critério de conclusão:** o progresso da Escola só é marcado depois de responder à avaliação, obter pelo menos dois acertos em três e confirmar o registro.
+4. **Dados isolados:** progresso e reflexões da Escola usam chaves próprias no `localStorage`; não substituem a chave existente `bsmo:v1`.
+5. **Comparação bíblica:** o comparador passa a associar itens pelo número de versículo exposto pela API, e explicita quando um dos lados não retorna determinado número. Quando a API entrega a lista de um capítulo como strings simples, a sequência ordinal completa do capítulo é utilizada.
+6. **Requisições controladas:** consultas bíblicas ganham timeout de 15 segundos e suporte a `AbortSignal`; ao trocar rapidamente de capítulo, a requisição anterior é cancelada.
+7. **Primeiro login/sincronização:** a recuperação da nuvem combina notas, favoritos, destaques, progresso, histórico e buscas locais com os dados já existentes na conta, em vez de substituir o estado local pelo remoto. A união é enviada à nuvem depois da leitura.
+8. **Cache do shell:** os arquivos estáticos principais podem ser servidos de cache após uma visita online. O texto bíblico remoto continua exigindo conexão.
+
+## Instalação
+
+Leia `INSTALACAO_CONECTADOS.md` antes de executar o instalador. Requisitos: Python 3.10 ou superior para instalar/testar; Node.js 22 para executar a validação JavaScript local. O projeto publicado não precisa de bundler ou npm para carregar a Escola.
+
+O instalador exige que a cópia local contenha os arquivos originais esperados. Se o `app.js` ou o `index.html` tiverem divergido, ele interrompe a execução em vez de aplicar alterações aproximadas.
+
+## Limitações assumidas
+
+Este é um pacote de evolução prioritária, não a conclusão de todo o roadmap descrito na missão. Ele **não** entrega ainda:
+
+- busca textual integral nos 66 livros;
+- comentário exegético editorial para todas as passagens;
+- enciclopédia completa de personagens, lugares, cronologia ou léxico;
+- mapas históricos interativos verificados;
+- curso integral de 20+ aulas ou certificação;
+- IA/RAG bíblico, backend privado ou CMS;
+- corpus bíblico offline;
+- validação real de Supabase em ambiente de produção;
+- ensaios E2E em navegador real, auditoria WCAG formal ou teste com leitor de tela.
+
+As oito aulas são materiais didáticos originais de um piloto. O pacote identifica essa condição na interface e não as apresenta como comentário acadêmico revisado por pares. Bibliografias são pontos de partida; não são citações de páginas específicas.
+
+## Fonte bíblica e direitos
+
+O leitor existente continua usando a API Midvash. A documentação vigente descreve a lista de versões, catálogo de livros, capítulos, versículos, `parse` e `passages`, e exige exibir o crédito fornecido em `meta.copyright` junto ao texto. A API só disponibiliza traduções em domínio público ou com licenças abertas; pedidos por versões reservadas podem ser resolvidos para uma versão livre equivalente, cujo identificador efetivo deve ser conferido em `data.version`. Consulte a documentação e a licença da versão efetivamente apresentada antes de republicar texto. Veja também: <https://api.midvash.com/docs>.
+
+O pacote não inclui cópias adicionais do logotipo oficial; a instalação utiliza `conectados-logo.webp`, já presente no repositório. O código e os documentos não mudam a licença separada do logotipo.
+
+## Garantias e não garantias
+
+O teste automatizado cobre as transformações do instalador em fixtures e a sintaxe dos módulos novos. A validação local do repositório cobre sintaxe, IDs e assets. Isso não prova que todas as chamadas da API, fluxos de autenticação, layouts em dispositivos físicos, leitores de tela ou políticas do Supabase funcionem corretamente em produção. O relatório final separa claramente o que foi implementado e o que ainda precisa de ensaio real.
